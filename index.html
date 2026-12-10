@@ -8,7 +8,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; overflow-x: hidden; }
         .accordion-content { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); max-height: 0; opacity: 0; overflow: hidden; }
         .accordion-item.active .accordion-content { max-height: none; opacity: 1; padding-bottom: 2.5rem; overflow: visible; }
         .accordion-item.active .chevron { transform: rotate(180deg); color: #f59e0b; }
@@ -51,7 +51,10 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 2rem;
+            padding: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .flip-card-front, .flip-card-back { padding: 2rem; }
         }
 
         /* Mobile specific fix: Ensuring cards expand to content */
@@ -87,22 +90,50 @@
         /* Privacy Banner */
         #privacyBanner { display: none; }
         #privacyBanner.visible { display: flex; }
+
+        /* Custom Range Slider */
+        input[type="range"].eternity-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"].eternity-slider::-webkit-slider-runnable-track {
+            height: 10px;
+            border-radius: 9999px;
+            background: #1e293b;
+        }
+        input[type="range"].eternity-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background-color: #f59e0b;
+            height: 22px;
+            width: 22px;
+            border-radius: 9999px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].eternity-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
     </style>
 </head>
 <body class="bg-white text-slate-800">
 
     <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <i data-lucide="wheat" class="text-amber-600"></i>
-                <span class="font-extrabold text-xl tracking-tighter text-slate-900">thebreadoflife<span class="text-amber-600">.info</span></span>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="wheat" class="text-amber-600 shrink-0"></i>
+                <span class="font-extrabold text-lg sm:text-xl tracking-tighter text-slate-900 truncate">thebreadoflife<span class="text-amber-600">.info</span></span>
             </div>
-            <button onclick="toggleModal('prayerModal')" class="bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-amber-600 transition">Prayer Request</button>
+            <button onclick="toggleModal('prayerModal')" class="bg-slate-900 text-white px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold hover:bg-amber-600 transition shrink-0">Prayer Request</button>
         </div>
     </nav>
 
-    <div id="infoModal" class="fixed inset-0 z-[70] items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md">
-        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden relative p-8 md:p-10 max-h-[90vh] overflow-y-auto no-scrollbar">
+    <div id="infoModal" class="fixed inset-0 z-[70] items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-md">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden relative p-6 sm:p-10 max-h-[90vh] overflow-y-auto no-scrollbar">
             <button onclick="toggleModal('infoModal')" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900 z-10">
                 <i data-lucide="x"></i>
             </button>
@@ -119,52 +150,52 @@
                 <i data-lucide="x"></i>
             </button>
             <div class="flex items-center gap-3 mb-6">
-                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center shrink-0">
                     <i data-lucide="tv"></i>
                 </div>
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Faith-Based Videos Playlists</h2>
-                    <p class="text-sm text-slate-500">Choose a playlist to watch and listen directly on YouTube.</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Faith-Based Videos Playlists</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Choose a playlist to watch and listen directly on YouTube.</p>
                 </div>
             </div>
             <div class="flex-1 overflow-y-auto space-y-4 pr-1 no-scrollbar">
                 <a href="https://youtube.com/playlist?list=PLWVKGaubv8ow&si=W9BkHvCjjKYZzKcp" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Videos - Explaining The Gospel</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Videos - Explaining The Gospel</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
 
                 <a href="https://youtube.com/playlist?list=PLNUBXBW2OLyQ&si=AkhjNhK-_xhaA2ls" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Videos - Bible Stories</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Videos - Bible Stories</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
 
                 <a href="https://youtube.com/playlist?list=PLHZSm_E2noXI&si=xagz2rbI07m0CShh" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Videos - Podcasts</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Videos - Podcasts</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
             </div>
         </div>
@@ -177,52 +208,52 @@
                 <i data-lucide="x"></i>
             </button>
             <div class="flex items-center gap-3 mb-6">
-                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center shrink-0">
                     <i data-lucide="music"></i>
                 </div>
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Faith-Based Music Playlists</h2>
-                    <p class="text-sm text-slate-500">Choose a playlist to watch and listen directly on YouTube.</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Faith-Based Music Playlists</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Choose a playlist to watch and listen directly on YouTube.</p>
                 </div>
             </div>
             <div class="flex-1 overflow-y-auto space-y-4 pr-1 no-scrollbar">
                 <a href="https://www.youtube.com/playlist?list=PLNp0-BW0GFak" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Music - Christian Praise & Worship</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Music - Christian Praise & Worship</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
 
                 <a href="https://www.youtube.com/playlist?list=PLDdVOoLna4r0" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Music - Gospel Hymns</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Music - Gospel Hymns</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
 
                 <a href="https://www.youtube.com/playlist?list=PLCQpQqAhWUIc" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Music - Christian Rap</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Music - Christian Rap</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
             </div>
         </div>
@@ -235,62 +266,62 @@
                 <i data-lucide="x"></i>
             </button>
             <div class="flex items-center gap-3 mb-6">
-                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center shrink-0">
                     <i data-lucide="message-square"></i>
                 </div>
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Testimonies Playlists</h2>
-                    <p class="text-sm text-slate-500">Choose a playlist to watch and listen directly on YouTube.</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Testimonies Playlists</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Choose a playlist to watch and listen directly on YouTube.</p>
                 </div>
             </div>
             <div class="flex-1 overflow-y-auto space-y-4 pr-1 no-scrollbar">
                 <a href="https://www.youtube.com/playlist?list=PLFuv6z3oLa7Q" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Testimonies - Salvation & Transformation</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Testimonies - Salvation & Transformation</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
                 <a href="https://youtube.com/playlist?list=PLXr-105-OOPw" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Testimonies - God's Protection</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Testimonies - God's Protection</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
                 <a href="https://www.youtube.com/playlist?list=PLBwrkup6s0DI" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Testimonies - God's Provision</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Testimonies - God's Provision</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
                 <a href="https://www.youtube.com/playlist?list=PLdf5qbWTGNaI" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl transition group">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
                         <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                             <i data-lucide="play"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition">Testimonies - God's Healing</h4>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-900 group-hover:text-amber-700 transition truncate">Testimonies - God's Healing</h4>
                             <p class="text-xs text-slate-500">Open and play directly on YouTube</p>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition"></i>
+                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition shrink-0"></i>
                 </a>
             </div>
         </div>
@@ -310,17 +341,17 @@
         </div>
     </div>
 
-    <div id="prayerModal" class="fixed inset-0 z-[60] items-center justify-center p-6 bg-slate-900/40 backdrop-blur-sm">
+    <div id="prayerModal" class="fixed inset-0 z-[60] items-center justify-center p-4 sm:p-6 bg-slate-900/40 backdrop-blur-sm">
         <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden relative no-scrollbar">
             <button onclick="toggleModal('prayerModal')" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900">
                 <i data-lucide="x"></i>
             </button>
-            <div class="p-8 md:p-12 max-h-[90vh] overflow-y-auto no-scrollbar">
-                <h2 class="text-3xl font-extrabold text-slate-900 mb-2">How can we pray?</h2>
-                <p class="text-slate-500 mb-8 font-medium">Leave your request below and we will join you in prayer.</p>
+            <div class="p-6 sm:p-12 max-h-[90vh] overflow-y-auto no-scrollbar">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">How can we pray?</h2>
+                <p class="text-slate-500 mb-6 sm:mb-8 text-sm sm:text-base font-medium">Leave your request below and we will join you in prayer.</p>
                 
                 <form id="prayerForm" action="https://formspree.io/f/mnjbqpjr" method="POST" class="space-y-4">
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">First Name</label>
                             <input type="text" name="first_name" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-100 focus:border-amber-500 outline-none transition" placeholder="John">
@@ -344,20 +375,20 @@
         </div>
     </div>
 
-    <section class="relative min-h-screen flex items-center justify-center bg-grain pt-16 px-6 overflow-hidden">
+    <section class="relative min-h-screen flex items-center justify-center bg-grain pt-20 pb-12 px-4 sm:px-6 overflow-hidden">
         <div class="absolute inset-0 z-0">
             <div class="absolute top-1/4 -left-20 w-96 h-96 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
             <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
         </div>
         
         <div class="relative z-10 max-w-5xl w-full text-center">
-            <span class="inline-block px-4 py-1.5 mb-6 text-sm font-bold tracking-widest uppercase bg-amber-50 text-amber-700 rounded-full border border-amber-100">Eternal Life</span>
-            <h1 class="text-5xl md:text-8xl font-extrabold text-slate-900 tracking-tight mb-8">
+            <span class="inline-block px-4 py-1.5 mb-6 text-xs sm:text-sm font-bold tracking-widest uppercase bg-amber-50 text-amber-700 rounded-full border border-amber-100">Eternal Life</span>
+            <h1 class="text-4xl sm:text-6xl md:text-8xl font-extrabold text-slate-900 tracking-tight mb-8">
                 Why you need <br/>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500">Jesus Christ</span>
             </h1>
             
-            <div class="grid md:grid-cols-2 gap-8 text-left mt-12">
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8 text-left mt-10 sm:mt-12">
                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front bg-white border border-slate-100 shadow-sm glow-attention">
@@ -365,7 +396,7 @@
                                 <i data-lucide="alert-circle" class="text-slate-600"></i>
                             </div>
                             <h3 class="font-bold text-xl mb-3 text-slate-900">The Separation</h3>
-                            <p class="text-slate-600 leading-relaxed">We all have sinned, and the price of sin is separation from God and death tormented in the lake of fire for eternity. This creates a very serious problem for us which only God can solve. <br><span class="text-amber-600 font-bold ml-1">(Click to flip)</span></p>
+                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">We all have sinned, and the price of sin is separation from God and death tormented in the lake of fire for eternity. This creates a very serious problem for us which only God can solve. <br><span class="text-amber-600 font-bold ml-1">(Click to flip)</span></p>
                         </div>
                         <div class="flip-card-back bg-slate-900 text-white shadow-xl">
                             <h3 class="font-bold text-xl mb-3 text-amber-500">The Reality</h3>
@@ -381,7 +412,7 @@
                                 <i data-lucide="gift" class="text-amber-600"></i>
                             </div>
                             <h3 class="font-bold text-xl mb-3 text-slate-900">The Provision</h3>
-                            <p class="text-slate-600 leading-relaxed">Believing that Jesus Christ is God who died on the cross and rose from death to pay for the price of all your sins, and making him the Lord over your life is the only way to receive forgiveness for your sins, eternal life in heaven, and a relationship with God. <br><span class="text-amber-600 font-bold ml-1">(Click to flip)</span></p>
+                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">Believing that Jesus Christ is God who died on the cross and rose from death to pay for the price of all your sins, and making him the Lord over your life is the only way to receive forgiveness for your sins, eternal life in heaven, and a relationship with God. <br><span class="text-amber-600 font-bold ml-1">(Click to flip)</span></p>
                         </div>
                         <div class="flip-card-back bg-amber-600 text-white shadow-xl">
                             <h3 class="font-bold text-xl mb-3 text-white">The Gift</h3>
@@ -391,121 +422,466 @@
                 </div>
             </div>
             
-            <div class="mt-12 flip-card quote-flip" onclick="this.classList.toggle('flipped')">
+            <div class="mt-8 sm:mt-12 flip-card quote-flip" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
                     <div class="flip-card-front bg-slate-900 text-white shadow-2xl overflow-hidden rounded-3xl">
-                        <div class="relative z-10 text-xl md:text-2xl font-light italic leading-relaxed px-8">
+                        <div class="relative z-10 text-base sm:text-xl md:text-2xl font-light italic leading-relaxed px-2 sm:px-8">
                             God sends us the Holy Spirit to live within us after we trust in Jesus as our Lord and Savior. The Holy Spirit guides and leads us into all truth, as well as comforts us through the struggles of life. (John 14:26, John 16:13). <br><span class="text-amber-600 font-bold ml-1">(Click to flip)</span>
                         </div>
                         <i data-lucide="quote" class="absolute -bottom-4 -right-4 w-32 h-32 text-white/5"></i>
                     </div>
                     <div class="flip-card-back bg-indigo-900 text-white shadow-2xl rounded-3xl">
-                        <div class="text-xl md:text-2xl font-bold px-8">
+                        <div class="text-lg sm:text-xl md:text-2xl font-bold px-2 sm:px-8">
                             Experience Divine Guidance & Comfort
                         </div>
-                        <p class="mt-4 text-slate-300 px-8">"But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things, and bring all things to your remembrance, whatsoever I have said unto you." (John 14:26).</p>
+                        <p class="mt-4 text-slate-300 text-xs sm:text-base px-2 sm:px-8">"But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things, and bring all things to your remembrance, whatsoever I have said unto you." (John 14:26).</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="max-w-5xl mx-auto py-24 px-6">
+    <!-- Standalone Section: GPS Navigation Screen + Mortality Cadence + Age Bracket Survival + Cause Categories + End-Times Prophecy Timeline -->
+    <section id="eternity-timeline" class="max-w-5xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+        <div class="text-center mb-8">
+            <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight break-words">
+                Eternity is certain make sure you live to spend it with Jesus Christ
+            </h2>
+        </div>
+
+        <!-- Visual 1: GPS Route Screen -->
+        <div class="bg-slate-950 text-white border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 text-left overflow-hidden relative">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex items-start sm:items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="navigation" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-emerald-400 truncate">GPS Route Active</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-white tracking-tight mt-0.5 break-words">
+                            Distance Covered vs. <span class="text-amber-400">What Is Left</span>
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 sm:flex items-center gap-2 sm:gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl px-3 sm:px-4 py-2.5 shrink-0">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Age</div>
+                        <div id="gpsAgeReadout" class="text-xs sm:text-sm md:text-base font-extrabold text-amber-400 truncate">35 yrs</div>
+                    </div>
+                    <div class="hidden sm:block h-7 w-px bg-slate-800"></div>
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Remaining</div>
+                        <div id="gpsRemainingReadout" class="text-xs sm:text-sm md:text-base font-extrabold text-sky-400 truncate">&infin; miles</div>
+                    </div>
+                    <div class="hidden sm:block h-7 w-px bg-slate-800"></div>
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Stage</div>
+                        <div id="gpsWaypointReadout" class="text-xs sm:text-sm md:text-base font-extrabold text-white truncate">Adult</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Age Jump Input + Route Slider -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end mb-6">
+                <div class="sm:col-span-4">
+                    <label for="ageJumpInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        Enter Your Age to Jump
+                    </label>
+                    <div class="relative flex items-center">
+                        <input id="ageJumpInput" type="number" min="0" max="120" value="35" oninput="jumpToAge()" placeholder="e.g. 25"
+                            class="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 text-white font-extrabold rounded-xl px-4 py-2.5 outline-none transition text-sm">
+                        <span class="absolute right-3.5 text-xs font-bold text-slate-400 pointer-events-none">years</span>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-8 min-w-0">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        <label for="gpsRouteSlider">Route Position (Age 0 to 100+)</label>
+                        <span id="gpsTurnInstruction" class="text-amber-300 font-extrabold break-words">Age 35 &bull; Adult &bull; Remaining: &infin;</span>
+                    </div>
+                    <input id="gpsRouteSlider" type="range" min="0" max="100" step="1" value="35" oninput="syncSliderToAge()" class="eternity-slider w-full">
+                </div>
+            </div>
+
+            <!-- GPS Map Viewport: ~10% Earthly Orange Leg, ~90% Remaining Eternity Route -->
+            <div class="relative rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 md:p-6 overflow-hidden">
+                <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px); background-size: 36px 36px;"></div>
+
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                    <span class="text-amber-400 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block shrink-0"></span>
+                        Lifespan (~0.0000001% Route)
+                    </span>
+                    <span class="text-sky-400 flex items-center gap-1.5">
+                        Remaining Route: Eternity (~99.9999999%+)
+                        <i data-lucide="infinity" class="w-4 h-4 shrink-0"></i>
+                    </span>
+                </div>
+
+                <!-- Route Track: Orange Lifespan Takes ~10% Width, Remaining Eternity Takes ~90% -->
+                <div class="relative z-10 h-16 flex items-center w-full min-w-0">
+                    <div id="lifespanRouteLeg" style="width: 10%;" class="relative min-w-[54px] sm:min-w-[64px] h-12 bg-slate-950/90 border-2 border-amber-500 rounded-l-xl flex items-center px-1.5 shrink-0 overflow-visible">
+                        <div id="gpsCoveredFill" style="width: 35%;" class="h-3 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-150"></div>
+                        <div class="flex-1 h-3 bg-slate-800 rounded-r-full"></div>
+
+                        <div id="gpsVehiclePuck" style="left: 35%;" class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-amber-500 text-slate-950 border-2 border-white shadow-lg shadow-amber-500/40 flex items-center justify-center transition-all duration-150 z-30">
+                            <i data-lucide="navigation-2" class="w-3.5 h-3.5 rotate-90 fill-slate-950"></i>
+                        </div>
+                    </div>
+
+                    <div class="h-14 w-1 bg-white shrink-0 relative z-20">
+                        <span class="absolute -bottom-5 -translate-x-1/2 text-[10px] font-extrabold uppercase tracking-wider text-white whitespace-nowrap">
+                            Death
+                        </span>
+                    </div>
+
+                    <div class="relative flex-1 min-w-0 h-12 bg-sky-950/60 border-y-2 border-r-2 border-sky-400/50 rounded-r-xl flex items-center justify-between px-2.5 sm:px-4 overflow-hidden">
+                        <div class="w-full h-3 bg-sky-500/30 border border-sky-400/50 rounded-full flex items-center justify-between px-2 sm:px-3 min-w-0">
+                            <span class="text-[10px] sm:text-xs font-extrabold text-sky-200 tracking-wide truncate">
+                                Remaining Route: Unending Eternity
+                            </span>
+                            <span class="text-xs font-extrabold text-sky-300 shrink-0 ml-2">&raquo; &infin;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Life Stages Strip -->
+                <div class="relative z-10 mt-7 pt-3 border-t border-slate-800 flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-bold">
+                    <span data-wp="0" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Birth (0)</span>
+                    <span data-wp="1" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Toddler (2)</span>
+                    <span data-wp="2" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Kid (7)</span>
+                    <span data-wp="3" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Preteen (11)</span>
+                    <span data-wp="4" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Teen (15)</span>
+                    <span data-wp="5" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Young Adult (22)</span>
+                    <span data-wp="6" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Adult (35)</span>
+                    <span data-wp="7" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Middle-Aged (52)</span>
+                    <span data-wp="8" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Old Age (75)</span>
+                    <span data-wp="9" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Death &rarr; &infin;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual 2 (Same Section): How Many People Die Each Day, Hour, Minute & Second -->
+        <div class="mt-6 sm:mt-8 bg-slate-900 text-white border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 text-left">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-rose-400 shrink-0">
+                        <i data-lucide="activity" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-rose-400">Global Passing Pace</span>
+                        <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-white tracking-tight break-words">
+                            Lives Crossing Over Each <span class="text-amber-400">Second, Minute, Hour &amp; Day</span>
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="livePulseBtn" onclick="toggleDeathPulse()" class="w-full sm:w-auto justify-center px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 hover:bg-amber-400 transition flex items-center gap-1.5">
+                        <i data-lucide="play" id="livePulseIcon" class="w-3.5 h-3.5"></i>
+                        <span id="livePulseLabel">Start Live Pulse</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+                <button type="button" onclick="selectCadence('second')" id="cadence-second" class="cadence-card text-left p-3.5 sm:p-4 rounded-2xl bg-slate-950 border-2 border-amber-500 transition">
+                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400 mb-1">Every Second</div>
+                    <div class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">~2</div>
+                    <div class="text-xs text-slate-400 mt-1">people / sec (~2.14)</div>
+                </button>
+
+                <button type="button" onclick="selectCadence('minute')" id="cadence-minute" class="cadence-card text-left p-3.5 sm:p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition">
+                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">Every Minute</div>
+                    <div class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">~128</div>
+                    <div class="text-xs text-slate-400 mt-1">people / min</div>
+                </button>
+
+                <button type="button" onclick="selectCadence('hour')" id="cadence-hour" class="cadence-card text-left p-3.5 sm:p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition">
+                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">Every Hour</div>
+                    <div class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">~7,700</div>
+                    <div class="text-xs text-slate-400 mt-1">people / hour</div>
+                </button>
+
+                <button type="button" onclick="selectCadence('day')" id="cadence-day" class="cadence-card text-left p-3.5 sm:p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition">
+                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">Every Day</div>
+                    <div class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">~185,000</div>
+                    <div class="text-xs text-slate-400 mt-1">people / 24 hrs</div>
+                </button>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <div id="cadenceFocusTitle" class="text-sm font-extrabold text-amber-400">
+                            Per Second (~2 people every single second)
+                        </div>
+                        <p id="cadenceFocusNote" class="text-xs text-slate-400 mt-0.5">
+                            Every dot below represents a wave of people stepping out of time into eternity while you read this page.
+                        </p>
+                    </div>
+                    <div class="text-left sm:text-right shrink-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Elapsed Counter</div>
+                        <div id="elapsedDeathsCounter" class="text-base sm:text-lg font-extrabold text-rose-400">0 lives</div>
+                    </div>
+                </div>
+
+                <div id="deathDotGrid" class="grid grid-cols-8 sm:grid-cols-10 md:grid-cols-20 gap-1.5 py-3 px-2 bg-slate-900/80 rounded-xl border border-slate-800/80 mb-4"></div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                            <label for="timeWindowSlider">Simulate Time Passing</label>
+                            <span id="timeWindowLabel" class="text-amber-300">10 seconds (~21 people)</span>
+                        </div>
+                        <input id="timeWindowSlider" type="range" min="1" max="60" step="1" value="10" oninput="updateTimeWindowSim()" class="eternity-slider w-full">
+                    </div>
+                    <div class="text-[11px] text-slate-500 sm:max-w-[220px]">
+                        Based on ~67.5M global deaths/year (~2.14/sec, ~128/min, ~7,700/hr, ~185,000/day).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual 3 (Same Section): Compact Percentage of People Living Up to Each Age Bracket -->
+        <div class="mt-6 sm:mt-8 bg-slate-950 text-white border border-slate-800 rounded-2xl shadow-xl p-4 md:p-5 text-left">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="trending-down" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Age Bracket Reach</div>
+                        <h3 class="text-sm md:text-base font-extrabold text-white tracking-tight break-words">
+                            Percentage of People Who Live Up to Each Age Bracket
+                        </h3>
+                    </div>
+                </div>
+
+                <button type="button" onclick="highlightUserAgeBracket()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-300 border border-slate-700 transition flex items-center gap-1 shrink-0">
+                    <i data-lucide="crosshair" class="w-3 h-3"></i>
+                    <span>Match My GPS Age</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div id="ageBracketBars" class="lg:col-span-8 space-y-1"></div>
+
+                <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400 mb-0.5">Selected Bracket</div>
+                    <div id="bracketDetailTitle" class="text-sm font-extrabold text-white">Adult (30–49 yrs)</div>
+                    <div id="bracketDetailPct" class="text-xl font-extrabold text-amber-400 my-1">~92% reach</div>
+                    <p id="bracketDetailNote" class="text-[11px] text-slate-300 leading-snug mb-2.5">
+                        Most people born today reach adulthood, yet every decade narrows the share still living—and none of those years compare to eternity.
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 text-[10px] text-slate-400">
+                        Click any bracket bar to inspect.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual 4 (Same Section): Percentages of Categories of How People Lose Their Lives -->
+        <div class="mt-6 sm:mt-8 bg-slate-900 text-white border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 text-left">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Global Cause Breakdown</span>
+                        <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-white tracking-tight break-words">
+                            Percentages of Categories of How People <span class="text-amber-400">Lose Their Lives</span>
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start sm:self-auto shrink-0">
+                    <button type="button" id="modePctBtn" onclick="setCauseMetricMode('pct')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition">
+                        Share (%)
+                    </button>
+                    <button type="button" id="modeDailyBtn" onclick="setCauseMetricMode('daily')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition">
+                        Est. / Day
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div id="causeCategoryBars" class="lg:col-span-8 space-y-2.5"></div>
+
+                <div class="lg:col-span-4 bg-slate-950 border border-slate-800 rounded-2xl p-5">
+                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400 mb-1">Selected Category</div>
+                    <div id="causeDetailTitle" class="text-lg font-extrabold text-white mb-1">Cardiovascular &amp; Stroke</div>
+                    <div id="causeDetailStat" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mb-3">~31%</div>
+                    <p id="causeDetailNote" class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Heart disease and stroke account for roughly three in ten deaths worldwide—reminding us that physical fragility is real.
+                    </p>
+                    <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+                        Approximate global shares across broad mortality categories (sum ~100%).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual 5 (Same Section): Timeline of Fulfilled & Remaining Unfulfilled End-Times Prophecies -->
+        <!--<div class="mt-6 sm:mt-8 bg-slate-950 text-white border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 text-left">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Prophetic Timeline</span>
+                        <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-white tracking-tight break-words">
+                            End-Times Signs: <span class="text-emerald-400">Fulfilled</span> &amp; <span class="text-amber-400">Remaining Unfulfilled</span>
+                        </h3>
+                    </div>
+                </div>-->
+
+                <!-- Filter Controls -->
+                <!--<div class="flex flex-wrap items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 self-start md:self-auto shrink-0" role="group" aria-label="Prophecy status filter">
+                    <button type="button" id="propFilter-all" onclick="setProphecyFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition">
+                        All Signs
+                    </button>
+                    <button type="button" id="propFilter-fulfilled" onclick="setProphecyFilter('fulfilled')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-emerald-300 hover:bg-slate-800 transition">
+                        Fulfilled
+                    </button>
+                    <button type="button" id="propFilter-unfulfilled" onclick="setProphecyFilter('unfulfilled')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-amber-300 hover:bg-slate-800 transition">
+                        Unfulfilled
+                    </button>
+                </div>
+            </div>-->
+
+            <!-- Interactive Horizontal Milestone Track -->
+            <!--<div id="prophecyMilestoneTrack" class="flex flex-wrap gap-2 mb-6"></div>-->
+
+            <!-- Detail Panel + Filtered List -->
+            <!--<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span id="propDetailStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                            Fulfilled Sign
+                        </span>
+                        <span id="propDetailRefs" class="text-[11px] font-bold text-amber-400">Matthew 24:6–8</span>
+                    </div>
+                    <h4 id="propDetailTitle" class="text-base sm:text-lg font-extrabold text-white mb-2">
+                        Wars, Rumors of Wars, Famines &amp; Earthquakes
+                    </h4>
+                    <p id="propDetailDesc" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                        Ongoing global conflicts, food shortages, pestilences, and seismic events appear repeatedly through history and intensify in scale—described as early "birth pangs" rather than the final end itself.
+                    </p>
+                </div>
+
+                <div id="prophecyItemsList" class="lg:col-span-7 space-y-2.5 max-h-[360px] overflow-y-auto pr-1 no-scrollbar"></div>
+            </div>
+        </div>-->
+    </section>
+
+    <section class="max-w-5xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+        <div class="mb-10 text-center">
+            <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight break-words">
+                Grow in the Grace and Knowledge of our Lord Jesus Christ
+            </h2>
+        </div>
         
         <!-- Proof there is a God Section -->
-        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
-            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-8 text-left group">
-                <span class="text-2xl font-bold flex items-center gap-4">
-                    <i data-lucide="compass" class="text-amber-600"></i> Proof God is Real
+        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-5 sm:px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-6 sm:py-8 text-left group gap-3">
+                <span class="text-lg sm:text-2xl font-bold flex items-center gap-3 sm:gap-4 min-w-0">
+                    <i data-lucide="compass" class="text-amber-600 shrink-0"></i> <span class="truncate">Proof God is Real</span>
                 </span>
-                <i data-lucide="chevron-down" class="chevron transition-transform duration-300"></i>
+                <i data-lucide="chevron-down" class="chevron transition-transform duration-300 shrink-0"></i>
             </button>
             <div class="accordion-content">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <button onclick="showGodProof('universe')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i> <span>The Universe (Cosmic Kitchen & Fine-Tuning)</span>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The Universe (Cosmic Kitchen & Fine-Tuning)</span>
                     </button>
                     <button onclick="showGodProof('geosphere')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="mountain" class="w-5 h-5 text-amber-500"></i> <span>The Geosphere (The Prepared Nursery)</span>
+                        <i data-lucide="mountain" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The Geosphere (The Prepared Nursery)</span>
                     </button>
                     <button onclick="showGodProof('hydrosphere')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="droplet" class="w-5 h-5 text-amber-500"></i> <span>The Hydrosphere (Custom Plumbing System)</span>
+                        <i data-lucide="droplet" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The Hydrosphere (Custom Plumbing System)</span>
                     </button>
                     <button onclick="showGodProof('atmosphere')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="wind" class="w-5 h-5 text-amber-500"></i> <span>The Atmosphere (Greenhouse Air-Lock)</span>
+                        <i data-lucide="wind" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The Atmosphere (Greenhouse Air-Lock)</span>
                     </button>
                     <button onclick="showGodProof('biosphere')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="cpu" class="w-5 h-5 text-amber-500"></i> <span>The Biosphere (Software & Information)</span>
+                        <i data-lucide="cpu" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The Biosphere (Software & Information)</span>
                     </button>
                     <button onclick="showGodProof('reproduction')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="users" class="w-5 h-5 text-amber-500"></i> <span>Reproduction & Simultaneous Maturity</span>
+                        <i data-lucide="users" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>Reproduction & Simultaneous Maturity</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
-            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-8 text-left group">
-                <span class="text-2xl font-bold flex items-center gap-4">
-                    <i data-lucide="book-open" class="text-amber-600"></i> Proof the Bible is from God
+        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-5 sm:px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-6 sm:py-8 text-left group gap-3">
+                <span class="text-lg sm:text-2xl font-bold flex items-center gap-3 sm:gap-4 min-w-0">
+                    <i data-lucide="book-open" class="text-amber-600 shrink-0"></i> <span class="truncate">Proof the Bible is from God</span>
                 </span>
-                <i data-lucide="chevron-down" class="chevron transition-transform duration-300"></i>
+                <i data-lucide="chevron-down" class="chevron transition-transform duration-300 shrink-0"></i>
             </button>
             <div class="accordion-content">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <button onclick="showInfo('unity')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="users" class="w-5 h-5 text-amber-500"></i> <span>Divine Unity of Authors</span>
+                        <i data-lucide="users" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>Divine Unity of Authors</span>
                     </button>
                     <button onclick="showInfo('timeline')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="clock" class="w-5 h-5 text-amber-500"></i> <span>Accurate Earth Timeline</span>
+                        <i data-lucide="clock" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>Accurate Earth Timeline</span>
                     </button>
                     <button onclick="showInfo('history')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="landmark" class="w-5 h-5 text-amber-500"></i> <span>Verified History & Archaeology</span>
+                        <i data-lucide="landmark" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>Verified History & Archaeology</span>
                     </button>
                     <button onclick="showInfo('science')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="microscope" class="w-5 h-5 text-amber-500"></i> <span>Verified Scientific Facts</span>
+                        <i data-lucide="microscope" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>Verified Scientific Facts</span>
                     </button>
                     <button onclick="showInfo('prophecy')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i> <span>Fulfilled Prophecies</span>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>Fulfilled Prophecies</span>
                     </button>
                     <button onclick="showInfo('preservation')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="shield" class="w-5 h-5 text-amber-500"></i> <span>Supernatural Preservation</span>
+                        <i data-lucide="shield" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>Supernatural Preservation</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
-            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-8 text-left group">
-                <span class="text-2xl font-bold flex items-center gap-4">
-                    <i data-lucide="shield-check" class="text-amber-600"></i> Proof Jesus Christ is God
+        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-5 sm:px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-6 sm:py-8 text-left group gap-3">
+                <span class="text-lg sm:text-2xl font-bold flex items-center gap-3 sm:gap-4 min-w-0">
+                    <i data-lucide="shield-check" class="text-amber-600 shrink-0"></i> <span class="truncate">Proof Jesus Christ is God</span>
                 </span>
-                <i data-lucide="chevron-down" class="chevron transition-transform duration-300"></i>
+                <i data-lucide="chevron-down" class="chevron transition-transform duration-300 shrink-0"></i>
             </button>
             <div class="accordion-content">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <button onclick="showJesusProof('blueprint')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="scroll" class="w-5 h-5 text-amber-500"></i> <span>The Blueprint - Messianic Prophecies</span>
+                        <i data-lucide="scroll" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The Blueprint - Messianic Prophecies</span>
                     </button>
                     <button onclick="showJesusProof('claims')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="crown" class="w-5 h-5 text-amber-500"></i> <span>The Self-Definition - Direct Claims to Deity</span>
+                        <i data-lucide="crown" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The Self-Definition - Direct Claims to Deity</span>
                     </button>
                     <button onclick="showJesusProof('external')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="landmark" class="w-5 h-5 text-amber-500"></i> <span>The External Validation - Extra-Biblical Records</span>
+                        <i data-lucide="landmark" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The External Validation - Extra-Biblical Records</span>
                     </button>
                     <button onclick="showJesusProof('eyewitness')" class="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-md transition text-left">
-                        <i data-lucide="users" class="w-5 h-5 text-amber-500"></i> <span>The Empirical Anchor - Eyewitness Testimony</span>
+                        <i data-lucide="users" class="w-5 h-5 text-amber-500 shrink-0"></i> <span>The Empirical Anchor - Eyewitness Testimony</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
-            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-8 text-left group">
-                <span class="text-2xl font-bold flex items-center gap-4">
-                    <i data-lucide="message-circle" class="text-amber-600"></i> Frequently Asked Questions
+        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-5 sm:px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-6 sm:py-8 text-left group gap-3">
+                <span class="text-lg sm:text-2xl font-bold flex items-center gap-3 sm:gap-4 min-w-0">
+                    <i data-lucide="message-circle" class="text-amber-600 shrink-0"></i> <span class="truncate">Frequently Asked Questions</span>
                 </span>
-                <i data-lucide="chevron-down" class="chevron transition-transform duration-300"></i>
+                <i data-lucide="chevron-down" class="chevron transition-transform duration-300 shrink-0"></i>
             </button>
             <div class="accordion-content">
                 <div class="space-y-6">
@@ -630,12 +1006,12 @@
             </div>
         </div>
 
-        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
-            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-8 text-left group">
-                <span class="text-2xl font-bold flex items-center gap-4">
-                    <i data-lucide="library" class="text-amber-600"></i> Spiritual Growth Resources
+        <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-5 sm:px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-6 sm:py-8 text-left group gap-3">
+                <span class="text-lg sm:text-2xl font-bold flex items-center gap-3 sm:gap-4 min-w-0">
+                    <i data-lucide="library" class="text-amber-600 shrink-0"></i> <span class="truncate">Spiritual Growth Resources</span>
                 </span>
-                <i data-lucide="chevron-down" class="chevron transition-transform duration-300"></i>
+                <i data-lucide="chevron-down" class="chevron transition-transform duration-300 shrink-0"></i>
             </button>
             <div class="accordion-content">
                 <div class="space-y-12">
@@ -718,15 +1094,463 @@
         <p class="text-xs md:text-sm text-slate-300 text-center md:text-left max-w-3xl">
             We’re glad you’re here. To help us better serve our community and understand our reach, we use basic tools to recognize unique visitors. By continuing your visit, you’re helping us grow this ministry.
         </p>
-        <button onclick="acknowledgePrivacy()" class="bg-amber-600 text-white px-8 py-2 rounded-full text-sm font-bold hover:bg-amber-500 transition-all whitespace-nowrap">I Understand</button>
+        <button onclick="acknowledgePrivacy()" class="bg-amber-600 text-white px-8 py-2 rounded-full text-sm font-bold hover:bg-amber-500 transition-all whitespace-nowrap shrink-0">I Understand</button>
     </div>
 
-    <footer class="py-12 text-center text-slate-400 text-sm border-t border-slate-100">
+    <footer class="py-12 text-center text-slate-400 text-xs sm:text-sm border-t border-slate-100 px-4">
         <p>© 2026 thebreadoflife.info — Feeding the Soul through the Word of God.</p>
     </footer>
 
     <script>
         lucide.createIcons();
+
+        // GPS Route Screen Logic: ~10% Lifespan Leg, ~90% Remaining Eternity Leg + Age Jump
+        const gpsWaypoints = [
+            { maxAge: 1,   idx: 0, name: "Birth",       detail: "Start of earthly route • Remaining: ∞" },
+            { maxAge: 4,   idx: 1, name: "Toddler",     detail: "Early years on the brief orange leg • Remaining: ∞" },
+            { maxAge: 9,   idx: 2, name: "Kid",         detail: "Childhood on the brief orange leg • Remaining: ∞" },
+            { maxAge: 12,  idx: 3, name: "Preteen",     detail: "Preteen stage on the brief orange leg • Remaining: ∞" },
+            { maxAge: 18,  idx: 4, name: "Teen",        detail: "Teen stage on the brief orange leg • Remaining: ∞" },
+            { maxAge: 28,  idx: 5, name: "Young Adult", detail: "Young adult stage on the brief orange leg • Remaining: ∞" },
+            { maxAge: 44,  idx: 6, name: "Adult",       detail: "Adult stage on the brief orange leg • Remaining: ∞" },
+            { maxAge: 64,  idx: 7, name: "Middle-Aged", detail: "Middle-aged stage on the brief orange leg • Remaining: ∞" },
+            { maxAge: 99,  idx: 8, name: "Old Age",     detail: "Late earthly years near the end of the orange leg • Remaining: ∞" },
+            { maxAge: 999, idx: 9, name: "Death → ∞",   detail: "Earthly leg ends • Entering the ~90% unending eternity route" }
+        ];
+
+        function jumpToAge() {
+            const input = document.getElementById('ageJumpInput');
+            let age = parseInt(input.value, 10);
+            if (isNaN(age)) age = 0;
+            if (age < 0) age = 0;
+            if (age > 120) age = 120;
+            const sliderVal = Math.min(100, Math.max(0, Math.round((age / 100) * 100)));
+            document.getElementById('gpsRouteSlider').value = sliderVal;
+            renderGpsByAge(age, sliderVal);
+        }
+
+        function syncSliderToAge() {
+            const sliderVal = parseInt(document.getElementById('gpsRouteSlider').value, 10) || 0;
+            const age = sliderVal >= 100 ? 100 : sliderVal;
+            document.getElementById('ageJumpInput').value = age;
+            renderGpsByAge(age, sliderVal);
+        }
+
+        function renderGpsByAge(age, sliderVal) {
+            const wp = gpsWaypoints.find(w => age <= w.maxAge) || gpsWaypoints[gpsWaypoints.length - 1];
+            const fillPct = Math.min(100, Math.max(0, sliderVal));
+
+            document.getElementById('gpsCoveredFill').style.width = `${fillPct}%`;
+            document.getElementById('gpsVehiclePuck').style.left = `${Math.min(88, Math.max(12, fillPct))}%`;
+            document.getElementById('gpsAgeReadout').innerText = `${age} yrs`;
+            document.getElementById('gpsWaypointReadout').innerText = wp.name;
+            document.getElementById('gpsTurnInstruction').innerText = `Age ${age} • ${wp.name} • ${wp.detail}`;
+
+            document.querySelectorAll('.gps-wp').forEach(el => {
+                const idx = parseInt(el.getAttribute('data-wp'), 10);
+                if (idx === wp.idx) {
+                    el.className = "gps-wp px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-extrabold";
+                } else if (idx < wp.idx) {
+                    el.className = "gps-wp px-2 py-0.5 rounded bg-amber-500/20 text-amber-300";
+                } else {
+                    el.className = "gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+                }
+            });
+        }
+
+        renderGpsByAge(35, 35);
+
+        // Second Visual Logic: Deaths Per Day, Hour, Minute & Second
+        const DEATHS_PER_SECOND = 2.14;
+        let selectedCadenceUnit = 'second';
+        let pulseTimer = null;
+        let elapsedSeconds = 0;
+
+        const cadenceMeta = {
+            second: {
+                title: "Per Second (~2 people every single second)",
+                note: "Roughly 2 lives pass from time into eternity with every tick of a clock.",
+                sliderMax: 60,
+                sliderStep: 1,
+                defaultVal: 10
+            },
+            minute: {
+                title: "Per Minute (~128 people every minute)",
+                note: "In the time it takes to read a short chapter, over a hundred people cross over.",
+                sliderMax: 60,
+                sliderStep: 1,
+                defaultVal: 5
+            },
+            hour: {
+                title: "Per Hour (~7,700 people every hour)",
+                note: "Each hour that passes represents thousands of earthly journeys concluding.",
+                sliderMax: 24,
+                sliderStep: 1,
+                defaultVal: 1
+            },
+            day: {
+                title: "Per Day (~185,000 people every day)",
+                note: "Every single 24-hour day sees roughly 185,000 people step into eternity.",
+                sliderMax: 7,
+                sliderStep: 1,
+                defaultVal: 1
+            }
+        };
+
+        function buildDeathDots(activeCount) {
+            const grid = document.getElementById('deathDotGrid');
+            const totalDots = 40;
+            const litDots = Math.min(totalDots, Math.max(1, Math.round(activeCount)));
+            let html = '';
+            for (let i = 0; i < totalDots; i++) {
+                const isLit = i < litDots;
+                html += `<span class="h-2.5 rounded-full transition-all duration-200 ${isLit ? 'bg-rose-500 shadow-sm shadow-rose-500/50' : 'bg-slate-800'}"></span>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function selectCadence(unit) {
+            selectedCadenceUnit = unit;
+            document.querySelectorAll('.cadence-card').forEach(card => {
+                card.className = "cadence-card text-left p-3.5 sm:p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition";
+            });
+            const activeCard = document.getElementById(`cadence-${unit}`);
+            if (activeCard) {
+                activeCard.className = "cadence-card text-left p-3.5 sm:p-4 rounded-2xl bg-slate-950 border-2 border-amber-500 transition";
+            }
+
+            const meta = cadenceMeta[unit];
+            document.getElementById('cadenceFocusTitle').innerText = meta.title;
+            document.getElementById('cadenceFocusNote').innerText = meta.note;
+
+            const slider = document.getElementById('timeWindowSlider');
+            slider.max = meta.sliderMax;
+            slider.step = meta.sliderStep;
+            slider.value = meta.defaultVal;
+            updateTimeWindowSim();
+        }
+
+        function updateTimeWindowSim() {
+            const sliderVal = parseInt(document.getElementById('timeWindowSlider').value, 10) || 1;
+            let totalSeconds = sliderVal;
+            let unitLabel = `${sliderVal} ${sliderVal === 1 ? 'second' : 'seconds'}`;
+
+            if (selectedCadenceUnit === 'minute') {
+                totalSeconds = sliderVal * 60;
+                unitLabel = `${sliderVal} ${sliderVal === 1 ? 'minute' : 'minutes'}`;
+            } else if (selectedCadenceUnit === 'hour') {
+                totalSeconds = sliderVal * 3600;
+                unitLabel = `${sliderVal} ${sliderVal === 1 ? 'hour' : 'hours'}`;
+            } else if (selectedCadenceUnit === 'day') {
+                totalSeconds = sliderVal * 86400;
+                unitLabel = `${sliderVal} ${sliderVal === 1 ? 'day' : 'days'}`;
+            }
+
+            const estimatedPeople = Math.round(totalSeconds * DEATHS_PER_SECOND);
+            document.getElementById('timeWindowLabel').innerText =
+                `${unitLabel} (~${estimatedPeople.toLocaleString()} people)`;
+
+            const dotScale = Math.min(40, Math.max(2, Math.round((sliderVal / parseInt(document.getElementById('timeWindowSlider').max, 10)) * 40)));
+            buildDeathDots(dotScale);
+        }
+
+        function toggleDeathPulse() {
+            const btnLabel = document.getElementById('livePulseLabel');
+            const counterEl = document.getElementById('elapsedDeathsCounter');
+
+            if (pulseTimer) {
+                clearInterval(pulseTimer);
+                pulseTimer = null;
+                btnLabel.innerText = "Start Live Pulse";
+                return;
+            }
+
+            btnLabel.innerText = "Pause Pulse";
+            pulseTimer = setInterval(() => {
+                elapsedSeconds += 1;
+                const count = Math.round(elapsedSeconds * DEATHS_PER_SECOND);
+                counterEl.innerText = `~${count.toLocaleString()} lives (${elapsedSeconds}s)`;
+                buildDeathDots((elapsedSeconds % 40) + 1);
+            }, 1000);
+        }
+
+        selectCadence('second');
+
+        // Third Visual Logic: Compact Percentage Living Up to Each Age Bracket
+        const ageBrackets = [
+            { id: 'b0',  minAge: 0,  maxAge: 0,   label: "Birth",             range: "0 yrs",      pct: 100, note: "100% of those born begin here at the start of their earthly route." },
+            { id: 'b1',  minAge: 1,  maxAge: 4,   label: "Toddler",           range: "1–4 yrs",    pct: 96,  note: "Roughly 96% reach early childhood globally." },
+            { id: 'b2',  minAge: 5,  maxAge: 10,  label: "Kid",               range: "5–10 yrs",   pct: 95,  note: "About 95% reach elementary school years." },
+            { id: 'b3',  minAge: 11, maxAge: 12,  label: "Preteen",           range: "11–12 yrs",  pct: 95,  note: "Around 95% reach preteen years." },
+            { id: 'b4',  minAge: 13, maxAge: 19,  label: "Teen",              range: "13–19 yrs",  pct: 94,  note: "Roughly 94% reach teen years." },
+            { id: 'b5',  minAge: 20, maxAge: 29,  label: "Young Adult",       range: "20–29 yrs",  pct: 93,  note: "About 93% reach young adulthood." },
+            { id: 'b6',  minAge: 30, maxAge: 49,  label: "Adult",             range: "30–49 yrs",  pct: 92,  note: "Roughly 92% reach prime adult years." },
+            { id: 'b7',  minAge: 50, maxAge: 64,  label: "Middle-Aged",       range: "50–64 yrs",  pct: 86,  note: "Around 86% reach middle age." },
+            { id: 'b8',  minAge: 65, maxAge: 79,  label: "Old Age",           range: "65–79 yrs",  pct: 60,  note: "About 60% reach 65+." },
+            { id: 'b9',  minAge: 80, maxAge: 94,  label: "Senior / Late Old", range: "80–94 yrs",  pct: 18,  note: "Roughly 18% reach 80+." },
+            { id: 'b10', minAge: 95, maxAge: 120, label: "95+ / Centenarian", range: "95+ yrs",    pct: 1.5, note: "Fewer than 2% reach 95 or beyond—yet every age meets eternity." }
+        ];
+
+        let activeBracketId = 'b6';
+
+        function renderAgeBrackets() {
+            const container = document.getElementById('ageBracketBars');
+            container.innerHTML = ageBrackets.map(b => {
+                const isSelected = b.id === activeBracketId;
+                const widthPct = Math.max(3, b.pct);
+                return `
+                    <button type="button" onclick="selectAgeBracket('${b.id}')" class="w-full text-left group px-2 py-1 rounded-lg transition ${isSelected ? 'bg-slate-900 ring-1 ring-amber-500' : 'hover:bg-slate-900/60'}">
+                        <div class="flex items-center justify-between gap-2 text-[11px] mb-0.5">
+                            <span class="font-bold truncate ${isSelected ? 'text-amber-300' : 'text-slate-200'}">${b.label} <span class="text-slate-400 font-normal">(${b.range})</span></span>
+                            <span class="font-extrabold shrink-0 ${isSelected ? 'text-amber-400' : 'text-sky-300'}">~${b.pct}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                            <div style="width: ${widthPct}%;" class="h-full rounded-full transition-all duration-300 ${isSelected ? 'bg-gradient-to-r from-amber-500 to-orange-400' : 'bg-sky-500/70 group-hover:bg-amber-400/80'}"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const selected = ageBrackets.find(b => b.id === activeBracketId) || ageBrackets[6];
+            document.getElementById('bracketDetailTitle').innerText = `${selected.label} (${selected.range})`;
+            document.getElementById('bracketDetailPct').innerText = `~${selected.pct}% reach`;
+            document.getElementById('bracketDetailNote').innerText = selected.note;
+        }
+
+        function selectAgeBracket(id) {
+            activeBracketId = id;
+            renderAgeBrackets();
+        }
+
+        function highlightUserAgeBracket() {
+            const ageVal = parseInt(document.getElementById('ageJumpInput').value, 10);
+            const age = isNaN(ageVal) ? 35 : Math.max(0, ageVal);
+            const match = ageBrackets.find(b => age >= b.minAge && age <= b.maxAge) || ageBrackets[ageBrackets.length - 1];
+            activeBracketId = match.id;
+            renderAgeBrackets();
+        }
+
+        renderAgeBrackets();
+
+        // Fourth Visual Logic: Percentages of Categories of How People Lose Their Lives
+        const causeCategories = [
+            { id: 'c1', label: "Cardiovascular & Stroke", pct: 31, daily: "~57,350 / day", note: "Heart disease and stroke account for roughly three in ten deaths worldwide." },
+            { id: 'c2', label: "Cancers", pct: 16, daily: "~29,600 / day", note: "Malignant tumors represent roughly sixteen percent of global deaths." },
+            { id: 'c3', label: "Respiratory & Infections", pct: 15, daily: "~27,750 / day", note: "Lower respiratory infections, COPD, and infectious illnesses make up roughly fifteen percent." },
+            { id: 'c4', label: "Neonatal & Early-Life", pct: 8,  daily: "~14,800 / day", note: "Birth and early-infancy complications account for roughly eight percent." },
+            { id: 'c5', label: "Neurological & Organ / Metabolic", pct: 12, daily: "~22,200 / day", note: "Dementia, diabetes, kidney and liver conditions together represent roughly twelve percent." },
+            { id: 'c6', label: "Injuries & Accidents", pct: 7,  daily: "~12,950 / day", note: "Road crashes, falls, drowning, and other sudden injuries make up roughly seven percent." },
+            { id: 'c7', label: "Other Causes", pct: 11, daily: "~20,350 / day", note: "Remaining digestive, nutritional, and other conditions make up roughly eleven percent." }
+        ];
+
+        let activeCauseId = 'c1';
+        let causeMetricMode = 'pct';
+
+        function setCauseMetricMode(mode) {
+            causeMetricMode = mode;
+            const pctBtn = document.getElementById('modePctBtn');
+            const dailyBtn = document.getElementById('modeDailyBtn');
+            if (mode === 'pct') {
+                pctBtn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition";
+                dailyBtn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition";
+            } else {
+                dailyBtn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition";
+                pctBtn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition";
+            }
+            renderCauseCategories();
+        }
+
+        function selectCauseCategory(id) {
+            activeCauseId = id;
+            renderCauseCategories();
+        }
+
+        function renderCauseCategories() {
+            const container = document.getElementById('causeCategoryBars');
+            const maxPct = 35;
+
+            container.innerHTML = causeCategories.map(c => {
+                const isSelected = c.id === activeCauseId;
+                const barWidth = Math.min(100, Math.max(8, Math.round((c.pct / maxPct) * 100)));
+                const metricText = causeMetricMode === 'pct' ? `~${c.pct}%` : c.daily;
+
+                return `
+                    <button type="button" onclick="selectCauseCategory('${c.id}')" class="w-full text-left group p-2.5 rounded-xl transition ${isSelected ? 'bg-slate-950 ring-1 ring-amber-500' : 'hover:bg-slate-950/60'}">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-1">
+                            <span class="font-bold break-words ${isSelected ? 'text-amber-300' : 'text-slate-200'}">${c.label}</span>
+                            <span class="font-extrabold shrink-0 ${isSelected ? 'text-amber-400' : 'text-rose-300'}">${metricText}</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                            <div style="width: ${barWidth}%;" class="h-full rounded-full transition-all duration-300 ${isSelected ? 'bg-gradient-to-r from-amber-500 to-orange-400' : 'bg-rose-500/75 group-hover:bg-amber-400/80'}"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const selected = causeCategories.find(c => c.id === activeCauseId) || causeCategories[0];
+            document.getElementById('causeDetailTitle').innerText = selected.label;
+            document.getElementById('causeDetailStat').innerText = causeMetricMode === 'pct' ? `~${selected.pct}%` : selected.daily;
+            document.getElementById('causeDetailNote').innerText = selected.note;
+        }
+
+        renderCauseCategories();
+
+        // Fifth Visual Logic: End-Times Prophecies Timeline (Fulfilled & Unfulfilled)
+        const prophecyTimeline = [
+            {
+                id: 'p1',
+                status: 'fulfilled',
+                shortLabel: 'Wars & Upheaval',
+                title: 'Wars, Rumors of Wars, Famines & Earthquakes',
+                refs: 'Matthew 24:6–8; Luke 21:10–11',
+                desc: 'Ongoing global conflicts, food shortages, diseases, and earthquakes appear repeatedly in history and intensify—described as initial birth pangs before the end.'
+            },
+            {
+                id: 'p2',
+                status: 'fulfilled',
+                shortLabel: 'Global Gospel',
+                title: 'Preaching of the Gospel Across Nations',
+                refs: 'Matthew 24:14; Acts 1:8',
+                desc: 'From first-century Jerusalem to worldwide translation and digital reach, the message of Jesus has spread across every continent and language group.'
+            },
+            {
+                id: 'p3',
+                status: 'fulfilled',
+                shortLabel: 'Israel Regathering',
+                title: 'Dispersion & Regathering of Israel',
+                refs: 'Deuteronomy 28:64; Ezekiel 36:24',
+                desc: 'Scripture foretold Israel being scattered among the nations and later gathered back to their ancestral land—widely viewed as a key prophetic marker.'
+            },
+            {
+                id: 'p4',
+                status: 'unfulfilled',
+                shortLabel: 'Falling Away',
+                title: 'Widespread Apostasy, Deception & Lawlessness',
+                refs: 'Matthew 24:11–12; 2 Thessalonians 2:3; 2 Timothy 3:1–5',
+                desc: 'Unfulfilled / intensifying signs point to rising spiritual deception, love growing cold, and lawlessness increasing sharply ahead of the climax of the age.'
+            },
+            {
+                id: 'p5',
+                status: 'unfulfilled',
+                shortLabel: 'Antichrist & Tribulation',
+                title: 'Rise of the Lawless One & Great Tribulation',
+                refs: 'Daniel 9:27; Matthew 24:21; Revelation 13',
+                desc: 'Remaining unfulfilled events describe a period of unprecedented global distress, coercive allegiance/economic control, and intense opposition to true faith.'
+            },
+            {
+                id: 'p6',
+                status: 'unfulfilled',
+                shortLabel: 'Cosmic Signs',
+                title: 'Celestial & Cosmic Disturbances',
+                refs: 'Joel 2:30–31; Matthew 24:29; Revelation 6:12–13',
+                desc: 'Unfulfilled prophetic passages foretell dramatic signs in the sun, moon, and sky immediately preceding the visible return of Christ.'
+            },
+            {
+                id: 'p7',
+                status: 'unfulfilled',
+                shortLabel: 'Second Coming',
+                title: 'Visible Second Coming of Jesus Christ',
+                refs: 'Matthew 24:30; Acts 1:11; Revelation 19:11–16',
+                desc: 'Jesus returns in power and glory to vindicate His people, judge evil, and establish His reign—the central unfulfilled hope of Christian prophecy.'
+            },
+            {
+                id: 'p8',
+                status: 'unfulfilled',
+                shortLabel: 'Judgment & Renewal',
+                title: 'Final Judgment, New Heaven & New Earth',
+                refs: 'Revelation 20:11–15; Revelation 21:1–4',
+                desc: 'The final unfulfilled horizon brings resurrection and judgment before God, followed by a renewed creation with no more death, sorrow, or pain for those in Christ.'
+            }
+        ];
+
+        let activeProphecyFilter = 'all';
+        let activeProphecyId = 'p1';
+
+        function setProphecyFilter(filter) {
+            activeProphecyFilter = filter;
+            ['all', 'fulfilled', 'unfulfilled'].forEach(key => {
+                const btn = document.getElementById(`propFilter-${key}`);
+                if (!btn) return;
+                if (key === filter) {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition";
+                } else if (key === 'fulfilled') {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-emerald-300 hover:bg-slate-800 transition";
+                } else if (key === 'unfulfilled') {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-amber-300 hover:bg-slate-800 transition";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:bg-slate-800 transition";
+                }
+            });
+
+            const visibleItems = getFilteredProphecies();
+            if (visibleItems.length > 0 && !visibleItems.some(item => item.id === activeProphecyId)) {
+                activeProphecyId = visibleItems[0].id;
+            }
+            renderProphecyVisual();
+        }
+
+        function getFilteredProphecies() {
+            if (activeProphecyFilter === 'all') return prophecyTimeline;
+            return prophecyTimeline.filter(item => item.status === activeProphecyFilter);
+        }
+
+        function selectProphecyItem(id) {
+            activeProphecyId = id;
+            renderProphecyVisual();
+        }
+
+        function renderProphecyVisual() {
+            const visibleItems = getFilteredProphecies();
+            const trackEl = document.getElementById('prophecyMilestoneTrack');
+            const listEl = document.getElementById('prophecyItemsList');
+
+            trackEl.innerHTML = visibleItems.map((item, idx) => {
+                const isSelected = item.id === activeProphecyId;
+                const dotColor = item.status === 'fulfilled' ? 'bg-emerald-400' : 'bg-amber-400';
+                return `
+                    <button type="button" onclick="selectProphecyItem('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-2 transition ${isSelected ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold' : 'bg-slate-900 text-slate-200 border-slate-800 hover:border-amber-400/50'}">
+                        <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-slate-950' : dotColor}"></span>
+                        <span>${idx + 1}. ${item.shortLabel}</span>
+                    </button>
+                `;
+            }).join('');
+
+            listEl.innerHTML = visibleItems.map(item => {
+                const isSelected = item.id === activeProphecyId;
+                const badgeClass = item.status === 'fulfilled'
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+                const badgeText = item.status === 'fulfilled' ? 'Fulfilled' : 'Unfulfilled';
+
+                return `
+                    <button type="button" onclick="selectProphecyItem('${item.id}')" class="w-full text-left p-3.5 rounded-2xl border transition ${isSelected ? 'bg-slate-900 border-amber-500' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <span class="text-xs sm:text-sm font-extrabold text-white break-words">${item.title}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase border shrink-0 ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <span class="line-clamp-2">${item.desc}</span>
+                            <span class="text-amber-400/90 font-semibold shrink-0">${item.refs}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const current = prophecyTimeline.find(p => p.id === activeProphecyId) || visibleItems[0] || prophecyTimeline[0];
+            const statusBadge = document.getElementById('propDetailStatus');
+            if (current.status === 'fulfilled') {
+                statusBadge.innerText = 'Fulfilled Sign';
+                statusBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+            } else {
+                statusBadge.innerText = 'Remaining Unfulfilled';
+                statusBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40";
+            }
+            document.getElementById('propDetailRefs').innerText = current.refs;
+            document.getElementById('propDetailTitle').innerText = current.title;
+            document.getElementById('propDetailDesc').innerText = current.desc;
+        }
+
+        renderProphecyVisual();
 
         // Unique Visitor Tracking Logic
         async function trackVisitor() {
