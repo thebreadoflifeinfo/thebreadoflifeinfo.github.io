@@ -118,11 +118,132 @@
         input[type="range"].eternity-slider::-webkit-slider-thumb:hover {
             transform: scale(1.15);
         }
+
+        /* Gospel Decision Deck Animations */
+        @keyframes cardPopIn {
+            0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(340px) rotate(540deg); opacity: 0; }
+        }
+        .decision-enter {
+            animation: cardPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .decision-stay-shake {
+            animation: gentleShake 0.42s ease-in-out;
+        }
+        .confetti-piece {
+            position: absolute;
+            top: -12px;
+            border-radius: 2px;
+            pointer-events: none;
+            animation: confettiFall var(--fall-dur, 2.6s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--fall-delay, 0s) forwards;
+        }
+
+        /* Dramatic All-Red Surge -> Gold Transition for Nav Heart */
+        @keyframes heartCrimsonSurge {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(220, 38, 38, 0)); }
+            35% { transform: scale(1.36); filter: drop-shadow(0 0 14px rgba(220, 38, 38, 0.95)); }
+            70% { transform: scale(1.22); filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.9)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.65)); }
+        }
+        .heartbeat-red-surge {
+            animation: heartCrimsonSurge 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Clickable Underlined Key Terms & Toast */
+        .gospel-key-term {
+            text-decoration: underline;
+            text-decoration-color: #22d3ee;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            color: #67e8f9;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            padding: 0 2px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .gospel-key-term:hover {
+            background-color: rgba(34, 211, 238, 0.16);
+            color: #a5f3fc;
+        }
+
+        @keyframes toastSlideUp {
+            0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        #gospelTermToast.toast-visible {
+            display: block;
+            animation: toastSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Inward Edge-to-Visual Spotlight Dimmer */
+        #gospelSpotlightDimmer {
+            position: fixed;
+            inset: 0;
+            z-index: 45;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            --spot-x: 50%;
+            --spot-y: 50%;
+            --spot-rx: 46vw;
+            --spot-ry: 34vh;
+            --edge-alpha: 0;
+            --mid-alpha: 0;
+            background: radial-gradient(
+                ellipse var(--spot-rx) var(--spot-ry) at var(--spot-x) var(--spot-y),
+                rgba(2, 6, 23, 0) 0%,
+                rgba(2, 6, 23, var(--mid-alpha)) 68%,
+                rgba(2, 6, 23, var(--edge-alpha)) 100%
+            );
+            backdrop-filter: blur(calc(var(--edge-alpha) * 3px));
+            -webkit-backdrop-filter: blur(calc(var(--edge-alpha) * 3px));
+        }
+
+        #gospel-decision-section.spotlight-active {
+            position: relative;
+            z-index: 50;
+        }
     </style>
 </head>
 <body class="bg-white text-slate-800">
 
-    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+    <!-- Inward Dimming Overlay Around Gospel Decision Visual -->
+    <div id="gospelSpotlightDimmer" aria-hidden="true"></div>
+
+    <!-- Definition & Examples Toast for Underlined Key Terms -->
+    <div id="gospelTermToast" role="status" aria-live="polite"
+        class="hidden fixed bottom-5 right-5 z-[90] w-[calc(100vw-2.5rem)] max-w-md bg-slate-950/95 text-white border border-cyan-400/50 rounded-2xl shadow-2xl p-4 sm:p-5 backdrop-blur-md">
+        <div class="flex items-start justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-cyan-400/15 border border-cyan-300/40 text-cyan-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="book-marked" class="w-4 h-4"></i>
+                </span>
+                <h4 id="gospelToastTitle" class="text-sm sm:text-base font-extrabold text-cyan-300 truncate"></h4>
+            </div>
+            <button type="button" onclick="hideGospelTermToast()" aria-label="Close definition toast"
+                class="text-slate-400 hover:text-white transition p-1 rounded-lg shrink-0">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <p id="gospelToastDefinition" class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-3"></p>
+        <div class="bg-indigo-950/80 border border-violet-400/25 rounded-xl p-3">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1">Common Examples</div>
+            <p id="gospelToastExamples" class="text-xs text-indigo-100 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-40 bg-white/80 backdrop-blur-md border-b border-slate-100">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
                 <i data-lucide="wheat" class="text-amber-600 shrink-0"></i>
@@ -130,10 +251,10 @@
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="heartbeatToggleBtn" onclick="toggleHeartbeatAudio()" title="Toggle background heartbeat sound"
-                    class="px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-amber-500 hover:text-amber-700 transition flex items-center gap-1.5">
-                    <span class="relative inline-flex items-center justify-center w-6 h-6 text-rose-500">
-                        <i data-lucide="heart" id="heartbeatIcon" class="w-6 h-6 fill-rose-500/20 text-rose-500 transition-colors duration-200"></i>
-                        <span id="heartbeatBeatCount" class="absolute inset-0 flex items-center justify-center text-[9px] font-extrabold text-rose-700 leading-none transition-colors duration-200">0</span>
+                    class="px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-amber-500 hover:text-amber-700 transition-colors duration-500 flex items-center gap-1.5">
+                    <span id="heartbeatBadgeWrap" class="relative inline-flex items-center justify-center w-6 h-6 text-rose-500 transition-colors duration-500">
+                        <i data-lucide="heart" id="heartbeatIcon" class="w-6 h-6 fill-rose-500/20 text-rose-500 transition-all duration-500"></i>
+                        <span id="heartbeatBeatCount" class="absolute inset-0 flex items-center justify-center text-[9px] font-extrabold text-rose-700 leading-none transition-colors duration-500">0</span>
                     </span>
                     <span id="heartbeatStatusText" class="inline-flex items-center justify-center w-16 h-4"></span>
                 </button>
@@ -142,6 +263,7 @@
         </div>
     </nav>
 
+    <!-- Rest of HTML body sections unchanged -->
     <div id="infoModal" class="fixed inset-0 z-[70] items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-md">
         <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden relative p-6 sm:p-10 max-h-[90vh] overflow-y-auto no-scrollbar">
             <button onclick="toggleModal('infoModal')" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900 z-10">
@@ -451,7 +573,6 @@
         </div>
     </section>
 
-    <!-- Standalone Section: GPS Navigation Screen + Mortality Cadence + Age Bracket Survival + Cause Categories + End-Times Prophecy Timeline -->
     <section id="eternity-timeline" class="max-w-5xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
         <div class="text-center mb-8">
             <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight break-words">
@@ -459,7 +580,6 @@
             </h2>
         </div>
 
-        <!-- Visual 1: GPS Route Screen -->
         <div class="bg-slate-950 text-white border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 text-left overflow-hidden relative">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800/90">
                 <div class="flex items-start sm:items-center gap-3 min-w-0">
@@ -495,7 +615,6 @@
                 </div>
             </div>
 
-            <!-- Age Jump Input + Route Slider -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end mb-6">
                 <div class="sm:col-span-4">
                     <label for="ageJumpInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
@@ -517,7 +636,6 @@
                 </div>
             </div>
 
-            <!-- GPS Map Viewport: ~10% Earthly Orange Leg, ~90% Remaining Eternity Route -->
             <div class="relative rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 md:p-6 overflow-hidden">
                 <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px); background-size: 36px 36px;"></div>
 
@@ -532,7 +650,6 @@
                     </span>
                 </div>
 
-                <!-- Route Track: Orange Lifespan Takes ~10% Width, Remaining Eternity Takes ~90% -->
                 <div class="relative z-10 h-16 flex items-center w-full min-w-0">
                     <div id="lifespanRouteLeg" style="width: 10%;" class="relative min-w-[54px] sm:min-w-[64px] h-12 bg-slate-950/90 border-2 border-amber-500 rounded-l-xl flex items-center px-1.5 shrink-0 overflow-visible">
                         <div id="gpsCoveredFill" style="width: 35%;" class="h-3 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-150"></div>
@@ -559,7 +676,6 @@
                     </div>
                 </div>
 
-                <!-- Life Stages Strip -->
                 <div class="relative z-10 mt-7 pt-3 border-t border-slate-800 flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-bold">
                     <span data-wp="0" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Birth (0)</span>
                     <span data-wp="1" class="gps-wp px-2 py-0.5 rounded bg-slate-800 text-slate-400">Toddler (2)</span>
@@ -575,7 +691,6 @@
             </div>
         </div>
 
-        <!-- Visual 2 (Same Section): How Many People Die Each Day, Hour, Minute & Second -->
         <div class="mt-6 sm:mt-8 bg-slate-900 text-white border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 text-left">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
                 <div class="flex items-center gap-3 min-w-0">
@@ -657,7 +772,6 @@
             </div>
         </div>
 
-        <!-- Visual 3 (Same Section): Compact Percentage of People Living Up to Each Age Bracket -->
         <div class="mt-6 sm:mt-8 bg-slate-950 text-white border border-slate-800 rounded-2xl shadow-xl p-4 md:p-5 text-left">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -695,7 +809,6 @@
             </div>
         </div>
 
-        <!-- Visual 4 (Same Section): Percentages of How People Lose Their Lives -->
         <div class="mt-6 sm:mt-8 bg-slate-900 text-white border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 text-left">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
                 <div class="flex items-center gap-3 min-w-0">
@@ -736,59 +849,120 @@
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- Visual 5 (Same Section): Timeline of Fulfilled & Remaining Unfulfilled End-Times Prophecies -->
-        <!--<div class="mt-6 sm:mt-8 bg-slate-950 text-white border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 text-left">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
-                        <i data-lucide="scroll-text" class="w-5 h-5"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Prophetic Timeline</span>
-                        <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-white tracking-tight break-words">
-                            End-Times Signs: <span class="text-emerald-400">Fulfilled</span> &amp; <span class="text-amber-400">Remaining Unfulfilled</span>
-                        </h3>
-                    </div>
-                </div>-->
+    <section id="gospel-decision-section" class="max-w-5xl mx-auto pt-4 pb-12 sm:pb-16 px-4 sm:px-6">
+		<div class="mb-10 text-center">
+            <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight break-words">
+                Are you ready to receive salvation?
+            </h2>
+        </div>
+        <div class="relative bg-indigo-950 text-white border border-violet-400/35 rounded-3xl shadow-2xl shadow-indigo-950/30 p-5 sm:p-8 md:p-10 overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-fuchsia-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none"></div>
 
-                <!-- Filter Controls -->
-                <!--<div class="flex flex-wrap items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 self-start md:self-auto shrink-0" role="group" aria-label="Prophecy status filter">
-                    <button type="button" id="propFilter-all" onclick="setProphecyFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition">
-                        All Signs
-                    </button>
-                    <button type="button" id="propFilter-fulfilled" onclick="setProphecyFilter('fulfilled')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-emerald-300 hover:bg-slate-800 transition">
-                        Fulfilled
-                    </button>
-                    <button type="button" id="propFilter-unfulfilled" onclick="setProphecyFilter('unfulfilled')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-amber-300 hover:bg-slate-800 transition">
-                        Unfulfilled
-                    </button>
-                </div>
-            </div>-->
-
-            <!-- Interactive Horizontal Milestone Track -->
-            <!--<div id="prophecyMilestoneTrack" class="flex flex-wrap gap-2 mb-6"></div>-->
-
-            <!-- Detail Panel + Filtered List -->
-            <!--<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span id="propDetailStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                            Fulfilled Sign
-                        </span>
-                        <span id="propDetailRefs" class="text-[11px] font-bold text-amber-400">Matthew 24:6–8</span>
-                    </div>
-                    <h4 id="propDetailTitle" class="text-base sm:text-lg font-extrabold text-white mb-2">
-                        Wars, Rumors of Wars, Famines &amp; Earthquakes
-                    </h4>
-                    <p id="propDetailDesc" class="text-xs md:text-sm text-slate-300 leading-relaxed">
-                        Ongoing global conflicts, food shortages, pestilences, and seismic events appear repeatedly through history and intensify in scale—described as early "birth pangs" rather than the final end itself.
-                    </p>
-                </div>
-
-                <div id="prophecyItemsList" class="lg:col-span-7 space-y-2.5 max-h-[360px] overflow-y-auto pr-1 no-scrollbar"></div>
+            <div class="relative z-10 text-center max-w-2xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-violet-500/20 text-violet-200 border border-violet-400/40 mb-3">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-300"></i>
+                    <span>Personal Reflection Check</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Seven Questions That Shape <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-violet-300 to-amber-300">Eternity</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-indigo-200/80 mt-2">
+                    Answer each question honestly with <strong class="text-cyan-300">Yes</strong> or <strong class="text-fuchsia-300">No</strong>. Tap any <span class="underline decoration-cyan-300 text-cyan-200 font-semibold">underlined key word</span> for its definition and examples.
+                </p>
             </div>
-        </div>-->
+
+            <div class="relative z-10 max-w-3xl mx-auto mb-6">
+                <div class="flex items-center justify-between text-xs font-bold mb-2">
+                    <span id="gospelStepLabel" class="text-cyan-300 uppercase tracking-wider">Question 1 of 7</span>
+                    <span id="gospelProgressPct" class="text-violet-200/80">0% Completed</span>
+                </div>
+                <div class="w-full h-2.5 bg-indigo-950/90 rounded-full overflow-hidden border border-violet-400/25">
+                    <div id="gospelProgressBar" style="width: 0%;" class="h-full bg-gradient-to-r from-cyan-400 via-violet-400 to-amber-300 rounded-full transition-all duration-500"></div>
+                </div>
+                <div id="gospelStepPips" class="grid grid-cols-7 gap-2 mt-3"></div>
+            </div>
+
+            <div id="gospelQuestionStage" class="relative z-10 max-w-3xl mx-auto">
+                <div id="gospelActiveCard" class="decision-enter bg-indigo-900/75 backdrop-blur-md border border-violet-400/30 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-start sm:items-center justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3.5">
+                            <div id="gospelCardIconWrap" class="w-12 h-12 rounded-2xl bg-violet-500/25 border border-cyan-300/40 text-cyan-300 flex items-center justify-center shrink-0">
+                                <i id="gospelCardIcon" data-lucide="help-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div id="gospelCardTag" class="text-[11px] font-extrabold uppercase tracking-widest text-cyan-300">Question 01</div>
+                                <div id="gospelCardTheme" class="text-xs text-indigo-200/80 font-semibold">Honest Self-Examination</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="resetGospelDeck()" title="Restart questions" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-950/70 hover:bg-indigo-950 text-violet-200 border border-violet-400/30 transition flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-cyan-300"></i>
+                            <span class="hidden sm:inline">Reset</span>
+                        </button>
+                    </div>
+
+                    <h3 id="gospelQuestionText" class="text-lg sm:text-2xl font-extrabold text-white leading-snug mb-6"></h3>
+
+                    <div id="gospelNoFeedback" class="hidden mb-6 p-4 rounded-2xl bg-fuchsia-500/15 border border-fuchsia-400/40 text-fuchsia-100 text-xs sm:text-sm leading-relaxed flex items-start gap-3">
+                        <i data-lucide="pause-circle" class="w-5 h-5 text-fuchsia-300 shrink-0 mt-0.5"></i>
+                        <div>
+                            <div class="font-extrabold text-fuchsia-200 mb-0.5">Staying on This Question</div>
+                            <p id="gospelNoFeedbackText"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button type="button" onclick="answerGospelQuestion('yes')" class="group py-4 px-6 rounded-2xl bg-gradient-to-r from-cyan-400 to-teal-300 hover:from-cyan-300 hover:to-teal-200 text-indigo-950 font-extrabold text-base sm:text-lg shadow-lg shadow-cyan-400/20 transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>
+                            <span>Yes</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1 shrink-0"></i>
+                        </button>
+
+                        <button type="button" onclick="answerGospelQuestion('no')" class="group py-4 px-6 rounded-2xl bg-indigo-950/80 hover:bg-indigo-950 text-white border border-violet-400/35 hover:border-fuchsia-400/60 font-extrabold text-base sm:text-lg transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-fuchsia-300 shrink-0"></i>
+                            <span>No</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gospelCelebrationStage" class="hidden relative z-10 max-w-3xl mx-auto">
+                <div id="celebrationConfettiLayer" class="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none z-20"></div>
+                <div class="decision-enter relative z-10 bg-gradient-to-br from-indigo-900 via-violet-950 to-fuchsia-950/80 border-2 border-cyan-300/60 rounded-3xl p-6 sm:p-10 text-center shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-cyan-400/20 border border-cyan-300/50 text-cyan-200 flex items-center justify-center shadow-lg shadow-cyan-400/20">
+                        <i data-lucide="party-popper" class="w-8 h-8"></i>
+                    </div>
+                    <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-cyan-400/20 text-cyan-200 border border-cyan-300/40 mb-3">
+                        All 7 Questions Completed
+                    </span>
+                    <h3 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                        Celebration &amp; Eternal Joy!
+                    </h3>
+                    <p class="text-sm sm:text-base text-indigo-100 leading-relaxed max-w-xl mx-auto mb-6">
+                        You have walked through all seven questions of the Gospel. Heaven rejoices over a soul turning to <strong class="text-cyan-300">Jesus Christ</strong> as Savior and Lord—for the free gift of forgiveness, eternal life, and unbreakable fellowship with God!
+                    </p>
+                    <div class="p-4 rounded-2xl bg-indigo-950/80 border border-violet-400/30 text-xs sm:text-sm italic text-violet-100 max-w-xl mx-auto mb-7">
+                        &ldquo;If you declare with your mouth, &lsquo;Jesus is Lord,&rsquo; and believe in your heart that God raised him from the dead, you will be saved.&rdquo; &mdash; Romans 10:9
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="playCelebrationFanfare(true)" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-300 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-indigo-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-lg shadow-amber-400/25">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            <span>Replay Celebration Sound</span>
+                        </button>
+                        <button type="button" onclick="toggleModal('prayerModal')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-300 hover:from-cyan-300 hover:to-teal-200 text-indigo-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+                            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                            <span>Share a Prayer Request</span>
+                        </button>
+                        <button type="button" onclick="resetGospelDeck()" class="px-5 py-3 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-violet-100 border border-violet-400/35 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Start Over</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <section class="max-w-5xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
@@ -798,7 +972,6 @@
             </h2>
         </div>
         
-        <!-- Proof there is a God Section -->
         <div class="accordion-item mb-4 bg-slate-50 rounded-3xl px-5 sm:px-8 transition-all border border-transparent active:border-amber-100 active:bg-white">
             <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center py-6 sm:py-8 text-left group gap-3">
                 <span class="text-lg sm:text-2xl font-bold flex items-center gap-3 sm:gap-4 min-w-0">
@@ -1130,6 +1303,9 @@
             let isRunning = false;
             let activeCardMode = 'normal';
             let isAtDeath = false;
+            let isSalvationGold = false;
+            let isRedSurgeActive = false;
+            let surgeTimeout = null;
             let beatCount = 0;
 
             let activePulses = [];
@@ -1137,6 +1313,7 @@
             let lastWaveTime = 0;
 
             function computeTargetBpm() {
+                if (isSalvationGold) return BPM_PROVISION_SLOW;
                 if (activeCardMode === 'separation') return BPM_SEPARATION_FAST;
                 if (activeCardMode === 'provision') return BPM_PROVISION_SLOW;
                 return BPM_NORMAL;
@@ -1147,11 +1324,18 @@
                 return Math.max(8, Math.min(24, (60 / clampedBpm) * 11));
             }
 
+            function getCurrentWaveColor() {
+                if (isAtDeath) return '#9333ea';
+                if (isRedSurgeActive) return '#dc2626';
+                if (isSalvationGold) return '#d97706';
+                return '#e11d48';
+            }
+
             function emitSyncedHeartbeatPulse() {
                 if (isMuted || isAtDeath) return;
-                const strokeColor = isAtDeath ? '#9333ea' : '#e11d48';
+                const strokeColor = getCurrentWaveColor();
                 const pulseWidth = getPulseWidthForBpm();
-                const amp = currentBpm >= 180 ? 5.8 : 4.6;
+                const amp = currentBpm >= 180 ? 5.8 : (isSalvationGold ? 3.8 : 4.6);
                 const intervalMs = Math.max(240, Math.round(60000 / currentBpm));
                 const travelDurationMs = Math.min(2600, Math.max(650, intervalMs * 2.4));
 
@@ -1170,14 +1354,14 @@
             }
 
             function renderActiveWavelengthSvg() {
-                const strokeColor = isAtDeath ? '#9333ea' : '#e11d48';
+                const strokeColor = getCurrentWaveColor();
                 if (isMuted || isAtDeath) {
                     return `<svg viewBox="0 0 64 16" class="w-16 h-4 overflow-visible" aria-label="Stopped wavelength">
                         <line x1="2" y1="8" x2="62" y2="8" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" opacity="0.65" />
                     </svg>`;
                 }
 
-                let paths = `<line x1="2" y1="8" x2="62" y2="8" stroke="${strokeColor}" stroke-width="1.25" stroke-linecap="round" opacity="0.3" />`;
+                let paths = `<line x1="2" y1="8" x2="62" y2="8" stroke="${strokeColor}" stroke-width="1.25" stroke-linecap="round" opacity="0.32" />`;
 
                 for (const p of activePulses) {
                     const centerX = 62 - p.progress * 60;
@@ -1193,7 +1377,7 @@
                               `Q ${q2X.toFixed(1)} ${(8 + p.amp * 0.75).toFixed(1)}, ${endX.toFixed(1)} 8`;
 
                     const fade = p.progress > 0.78 ? Math.max(0, (1 - p.progress) / 0.22) : 1;
-                    paths += `<path d="${d}" fill="none" stroke="${p.color}" stroke-width="2" stroke-linecap="round" opacity="${fade.toFixed(2)}" />`;
+                    paths += `<path d="${d}" fill="none" stroke="${p.color}" stroke-width="${isRedSurgeActive ? '2.5' : '2'}" stroke-linecap="round" opacity="${fade.toFixed(2)}" />`;
                 }
 
                 return `<svg viewBox="0 0 64 16" class="w-16 h-4 overflow-visible" aria-label="Live synced heartbeat wavelength">${paths}</svg>`;
@@ -1319,19 +1503,59 @@
             function updateUiBadge() {
                 const label = document.getElementById('heartbeatStatusText');
                 const icon = document.getElementById('heartbeatIcon');
+                const badgeWrap = document.getElementById('heartbeatBadgeWrap');
+                const countEl = document.getElementById('heartbeatBeatCount');
+                const btnEl = document.getElementById('heartbeatToggleBtn');
 
                 if (label) {
                     label.innerHTML = renderActiveWavelengthSvg();
                 }
 
+                const allHeartClasses = [
+                    'fill-rose-500/20', 'text-rose-500',
+                    'fill-purple-500/30', 'text-purple-600',
+                    'fill-red-600', 'text-red-600',
+                    'fill-amber-400', 'text-amber-500'
+                ];
+                const allCountClasses = ['text-rose-700', 'text-purple-800', 'text-white', 'text-amber-950'];
+
                 if (icon) {
-                    icon.classList.toggle('animate-ping', !isMuted && !isAtDeath && currentBpm >= 180);
+                    icon.classList.toggle('animate-ping', !isMuted && !isAtDeath && !isSalvationGold && currentBpm >= 180);
+                    icon.classList.remove(...allHeartClasses);
+
                     if (isAtDeath) {
-                        icon.classList.remove('fill-rose-500/20', 'text-rose-500');
                         icon.classList.add('fill-purple-500/30', 'text-purple-600');
+                    } else if (isRedSurgeActive) {
+                        icon.classList.add('fill-red-600', 'text-red-600');
+                    } else if (isSalvationGold) {
+                        icon.classList.add('fill-amber-400', 'text-amber-500');
                     } else {
-                        icon.classList.remove('fill-purple-500/30', 'text-purple-600');
                         icon.classList.add('fill-rose-500/20', 'text-rose-500');
+                    }
+                }
+
+                if (badgeWrap) {
+                    badgeWrap.classList.remove('text-rose-500', 'text-purple-600', 'text-red-600', 'text-amber-500');
+                    if (isAtDeath) badgeWrap.classList.add('text-purple-600');
+                    else if (isRedSurgeActive) badgeWrap.classList.add('text-red-600');
+                    else if (isSalvationGold) badgeWrap.classList.add('text-amber-500');
+                    else badgeWrap.classList.add('text-rose-500');
+                }
+
+                if (countEl) {
+                    countEl.classList.remove(...allCountClasses);
+                    if (isAtDeath) countEl.classList.add('text-purple-800');
+                    else if (isRedSurgeActive) countEl.classList.add('text-white');
+                    else if (isSalvationGold) countEl.classList.add('text-amber-950');
+                    else countEl.classList.add('text-rose-700');
+                }
+
+                if (btnEl) {
+                    btnEl.classList.remove('border-red-500', 'bg-red-50', 'border-amber-400', 'bg-amber-50/90', 'shadow-md', 'shadow-amber-400/25');
+                    if (isRedSurgeActive) {
+                        btnEl.classList.add('border-red-500', 'bg-red-50');
+                    } else if (isSalvationGold && !isAtDeath) {
+                        btnEl.classList.add('border-amber-400', 'bg-amber-50/90', 'shadow-md', 'shadow-amber-400/25');
                     }
                 }
 
@@ -1383,6 +1607,10 @@
             }
 
             function setMode(mode) {
+                if (isSalvationGold) {
+                    unlockFromGesture();
+                    return;
+                }
                 if (activeCardMode === mode) {
                     unlockFromGesture();
                     return;
@@ -1411,6 +1639,62 @@
                 updateUiBadge();
             }
 
+            function triggerSalvationGoldTransition() {
+                if (surgeTimeout) {
+                    clearTimeout(surgeTimeout);
+                    surgeTimeout = null;
+                }
+
+                isSalvationGold = true;
+                isRedSurgeActive = true;
+                beatCount = 0;
+                activePulses = [];
+
+                // Retint any existing sinewave pulses to dramatic crimson red right away
+                for (const p of activePulses) {
+                    p.color = '#dc2626';
+                }
+
+                const iconEl = document.getElementById('heartbeatIcon');
+                if (iconEl) {
+                    iconEl.classList.remove('heartbeat-red-surge');
+                    void iconEl.offsetWidth;
+                    iconEl.classList.add('heartbeat-red-surge');
+                }
+
+                // Switch rhythm to slower resting Provision BPM (32 BPM) & reset counter to 0
+                currentBpm = BPM_PROVISION_SLOW;
+                updateUiBadge();
+
+                if (!isAtDeath) {
+                    isRunning = true;
+                    scheduleNextBeat();
+                }
+
+                surgeTimeout = setTimeout(() => {
+                    isRedSurgeActive = false;
+                    // Transition existing sinewaves from crimson red to warm gold
+                    for (const p of activePulses) {
+                        p.color = '#d97706';
+                    }
+                    updateUiBadge();
+                }, 900);
+            }
+
+            function resetSalvationGoldTransition() {
+                if (surgeTimeout) {
+                    clearTimeout(surgeTimeout);
+                    surgeTimeout = null;
+                }
+                isSalvationGold = false;
+                isRedSurgeActive = false;
+                const iconEl = document.getElementById('heartbeatIcon');
+                if (iconEl) {
+                    iconEl.classList.remove('heartbeat-red-surge');
+                }
+                applyTempoChange();
+            }
+
             function toggleMute() {
                 isMuted = !isMuted;
                 if (isMuted) {
@@ -1436,6 +1720,8 @@
                 unlockFromGesture,
                 setMode,
                 setAtDeath,
+                triggerSalvationGoldTransition,
+                resetSalvationGoldTransition,
                 toggleMute,
                 getMode: () => activeCardMode
             };
@@ -1841,162 +2127,454 @@
 
         renderCauseCategories();
 
-        // Fifth Visual Logic: End-Times Prophecies Timeline (Fulfilled & Unfulfilled)
-        /*const prophecyTimeline = [
+        // Inward Edge-to-Visual Spotlight Controller for #gospel-decision-section
+        const GospelSpotlight = (() => {
+            const DIM_DURATION_MS = 2400;
+            let rafId = null;
+            let startTimestamp = null;
+            let progress = 0;
+            let isDimmingActive = false;
+
+            function updateSpotlightGeometry(p) {
+                const section = document.getElementById('gospel-decision-section');
+                const dimmer = document.getElementById('gospelSpotlightDimmer');
+                if (!section || !dimmer) return;
+
+                if (p <= 0) {
+                    section.classList.remove('spotlight-active');
+                    dimmer.style.opacity = '0';
+                    dimmer.style.setProperty('--edge-alpha', '0');
+                    dimmer.style.setProperty('--mid-alpha', '0');
+                    return;
+                }
+
+                section.classList.add('spotlight-active');
+                const rect = section.getBoundingClientRect();
+                const vw = Math.max(window.innerWidth || 1, 1);
+                const vh = Math.max(window.innerHeight || 1, 1);
+
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const spotXPct = Math.min(95, Math.max(5, (centerX / vw) * 100));
+                const spotYPct = Math.min(95, Math.max(5, (centerY / vh) * 100));
+
+                const targetRxPx = Math.max(rect.width * 0.56, 220);
+                const targetRyPx = Math.max(rect.height * 0.52, 180);
+                const startRxPx = Math.max(vw * 1.35, targetRxPx * 2.4);
+                const startRyPx = Math.max(vh * 1.35, targetRyPx * 2.4);
+
+                const currentRx = startRxPx - (startRxPx - targetRxPx) * p;
+                const currentRy = startRyPx - (startRyPx - targetRyPx) * p;
+
+                const edgeAlpha = Math.min(0.94, p * 0.94);
+                const midAlpha = Math.min(0.86, Math.max(0, (p - 0.18) * 1.05));
+
+                dimmer.style.opacity = '1';
+                dimmer.style.setProperty('--spot-x', `${spotXPct.toFixed(2)}%`);
+                dimmer.style.setProperty('--spot-y', `${spotYPct.toFixed(2)}%`);
+                dimmer.style.setProperty('--spot-rx', `${currentRx.toFixed(1)}px`);
+                dimmer.style.setProperty('--spot-ry', `${currentRy.toFixed(1)}px`);
+                dimmer.style.setProperty('--edge-alpha', edgeAlpha.toFixed(3));
+                dimmer.style.setProperty('--mid-alpha', midAlpha.toFixed(3));
+            }
+
+            function step(now) {
+                if (!isDimmingActive) return;
+                if (!startTimestamp) startTimestamp = now - progress * DIM_DURATION_MS;
+                const elapsed = now - startTimestamp;
+                progress = Math.min(1, Math.max(0, elapsed / DIM_DURATION_MS));
+
+                const eased = progress < 0.5
+                    ? 2 * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                updateSpotlightGeometry(eased);
+
+                if (progress < 1) {
+                    rafId = requestAnimationFrame(step);
+                } else {
+                    rafId = null;
+                }
+            }
+
+            function triggerStart() {
+                if (typeof gospelCompleted !== 'undefined' && gospelCompleted) {
+                    undoAll();
+                    return;
+                }
+                if (isDimmingActive && progress >= 1) return;
+
+                isDimmingActive = true;
+                if (!rafId) {
+                    startTimestamp = performance.now() - progress * DIM_DURATION_MS;
+                    rafId = requestAnimationFrame(step);
+                }
+            }
+
+            function undoAll() {
+                isDimmingActive = false;
+                startTimestamp = null;
+                progress = 0;
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                updateSpotlightGeometry(0);
+            }
+
+            return {
+                triggerStart,
+                undoAll,
+                refreshPosition: () => {
+                    if (progress > 0 && isDimmingActive) {
+                        const eased = progress < 0.5
+                            ? 2 * progress * progress
+                            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+                        updateSpotlightGeometry(eased);
+                    }
+                }
+            };
+        })();
+
+        function bindGospelSpotlightEvents() {
+            const section = document.getElementById('gospel-decision-section');
+            if (!section) return;
+
+            section.addEventListener('pointerenter', () => {
+                GospelSpotlight.triggerStart();
+            });
+
+            section.addEventListener('click', () => {
+                GospelSpotlight.triggerStart();
+            });
+
+            window.addEventListener('scroll', () => {
+                GospelSpotlight.undoAll();
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                GospelSpotlight.refreshPosition();
+            }, { passive: true });
+        }
+
+        window.addEventListener('DOMContentLoaded', bindGospelSpotlightEvents);
+
+        // Key Term Definitions & Common Examples for Toast Pop-up
+        const gospelTermDictionary = {
+            sinned: {
+                title: "Sinned / Sin",
+                definition: "Missing God's standard of moral perfection or breaking God's righteous law in thought, word, attitude, or action.",
+                examples: "No other gods before me, No graven images or likenesses, Not taking the Lord's name in vain, Keeping the sabbath day holy, Honouring father and mother, Thou shalt not kill, Thou shalt not commit adultery, Thou shalt not steal, Not bearing false witness against a neighbour, Not coveting a neighbour's house, wife, servants, cattle, or any property"
+            },
+            wagesOfSin: {
+                title: "Wages of Sin",
+                definition: "The earned consequence or payment that wrongdoing incurs under a just and holy God—spiritual and eternal death in Hell and the Lake of Fire.",
+                examples: "Just as working a shift earns pay, choosing disobedience against God earns judgment—a real place of eternal torment marked by weeping, wailing, and gnashing of teeth (Romans 6:23; Matthew 13:42)."
+            },
+            lakeOfFire: {
+                title: "Hell & The Lake of Fire",
+                definition: "As the Bible describes it, a real place of eternal torment and everlasting separation from God's presence and mercy—characterized by weeping, wailing, and gnashing of teeth (Matthew 13:42, 25:46; Revelation 20:14–15).",
+                examples: "Unending anguish, sorrow, regret, and torment with weeping, wailing, and gnashing of teeth—a real, sobering eternal destination for those apart from Christ's forgiveness."
+            },
+            saveYourself: {
+                title: "Save Yourself",
+                definition: "Attempting through one's own effort, merit, or goodness to wipe out sin and earn a right standing with God.",
+                examples: "Trying to out-balance bad acts with good deeds, giving money or charity as a 'bribe' to God, following religious rituals, or comparing yourself to worse people."
+            },
+            jesusChrist: {
+                title: "Jesus Christ",
+                definition: "The eternal Son of God—God in human flesh ('Christ' means Messiah, the Anointed Savior)—who lived a sinless life, died for our sins, and rose again.",
+                examples: "Prophesied in the Old Testament, born in Bethlehem, preached and performed miracles in Judea and Galilee, crucified under Pontius Pilate, and bodily resurrected."
+            },
+            crossAndResurrection: {
+                title: "Die on the Cross and Rise Again (Paying in Full)",
+                definition: "Jesus voluntarily took the penalty of sin upon Himself on the cross and rose bodily from the dead on the third day, proving His sacrifice was accepted in full.",
+                examples: "Like someone stepping into court to pay an unpayable debt on another person's behalf, then walking out alive to prove the receipt is stamped 'Paid in Full.'"
+            },
+            freeGiftEternalLife: {
+                title: "Free Gift of Eternal Life",
+                definition: "Everlasting life with God—forgiven sins, peace with God, and eternal fellowship—offered by grace rather than earned by wages.",
+                examples: "Receiving an un-earned gift with open hands rather than trying to buy or work off the price tag (John 3:16; Ephesians 2:8–9)."
+            },
+            trustingWholly: {
+                title: "Trusting Wholly",
+                definition: "Placing complete, unreserved reliance on Christ's finished payment alone—rather than splitting trust between Jesus and your own works.",
+                examples: "Sitting your full weight in a chair and letting it hold you completely, instead of keeping one foot on the floor 'just in case.'"
+            },
+            lord: {
+                title: "Lord Over Your Life",
+                definition: "Recognizing Jesus Christ as rightful Master, King, and authority over your decisions, priorities, and obedience.",
+                examples: "Asking 'What does Jesus want me to do here?' in relationships, honesty, forgiveness, time, and daily habits instead of living purely for self."
+            }
+        };
+
+        let toastHideTimeout = null;
+
+        function showGospelTermToast(termKey) {
+            const entry = gospelTermDictionary[termKey];
+            const toast = document.getElementById('gospelTermToast');
+            if (!entry || !toast) return;
+
+            document.getElementById('gospelToastTitle').innerText = entry.title;
+            document.getElementById('gospelToastDefinition').innerText = entry.definition;
+            document.getElementById('gospelToastExamples').innerText = entry.examples;
+
+            toast.classList.remove('toast-visible');
+            void toast.offsetWidth;
+            toast.classList.add('toast-visible');
+
+            if (toastHideTimeout) {
+                clearTimeout(toastHideTimeout);
+            }
+            toastHideTimeout = setTimeout(() => {
+                hideGospelTermToast();
+            }, 9000);
+        }
+
+        function hideGospelTermToast() {
+            const toast = document.getElementById('gospelTermToast');
+            if (!toast) return;
+            toast.classList.remove('toast-visible');
+            if (toastHideTimeout) {
+                clearTimeout(toastHideTimeout);
+                toastHideTimeout = null;
+            }
+        }
+
+        function kt(key, label) {
+            return `<span role="button" tabindex="0" data-term="${key}" onclick="event.stopPropagation(); showGospelTermToast('${key}');" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();showGospelTermToast('${key}');}" class="gospel-key-term">${label}</span>`;
+        }
+
+        // Interactive 7-Question Gospel Decision Deck + Celebration Sound & Confetti
+        const gospelQuestions = [
             {
-                id: 'p1',
-                status: 'fulfilled',
-                shortLabel: 'Wars & Upheaval',
-                title: 'Wars, Rumors of Wars, Famines & Earthquakes',
-                refs: 'Matthew 24:6–8; Luke 21:10–11',
-                desc: 'Ongoing global conflicts, food shortages, diseases, and earthquakes appear repeatedly in history and intensify—described as initial birth pangs before the end.'
+                num: 1,
+                theme: "Admitting Sin",
+                icon: "heart-crack",
+                questionHtml: `1. Do you admit that you have ${kt('sinned', 'sinned')} before in your life?`,
+                noMessage: "Scripture reminds us that everyone has fallen short of God's righteous standard (Romans 3:23). Take a moment to reflect honestly before choosing Yes to continue."
             },
             {
-                id: 'p2',
-                status: 'fulfilled',
-                shortLabel: 'Global Gospel',
-                title: 'Preaching of the Gospel Across Nations',
-                refs: 'Matthew 24:14; Acts 1:8',
-                desc: 'From first-century Jerusalem to worldwide translation and digital reach, the message of Jesus has spread across every continent and language group.'
+                num: 2,
+                theme: "The Penalty of Sin",
+                icon: "flame",
+                questionHtml: `2. Do you acknowledge that the ${kt('wagesOfSin', 'wages of sin')} are death—being cast into the ${kt('lakeOfFire', 'lake of fire')} for eternity?`,
+                noMessage: "Romans 6:23 and Revelation 20:14–15 warn of eternal separation from God in the lake of fire as the just consequence of sin. Pause here and consider this truth before moving forward."
             },
             {
-                id: 'p3',
-                status: 'fulfilled',
-                shortLabel: 'Israel Regathering',
-                title: 'Dispersion & Regathering of Israel',
-                refs: 'Deuteronomy 28:64; Ezekiel 36:24',
-                desc: 'Scripture foretold Israel being scattered among the nations and later gathered back to their ancestral land—widely viewed as a key prophetic marker.'
+                num: 3,
+                theme: "Inability to Self-Save",
+                icon: "shield-off",
+                questionHtml: `3. Do you recognize that there is absolutely nothing you can do to pay even a fraction of the price of your ${kt('sinned', 'sins')} to ${kt('saveYourself', 'save yourself')}?`,
+                noMessage: "Good deeds, rituals, or human effort cannot erase sin's debt (Ephesians 2:8–9). Stay with this question until you see why outside rescue is essential."
             },
             {
-                id: 'p4',
-                status: 'unfulfilled',
-                shortLabel: 'Falling Away',
-                title: 'Widespread Apostasy, Deception & Lawlessness',
-                refs: 'Matthew 24:11–12; 2 Thessalonians 2:3; 2 Timothy 3:1–5',
-                desc: 'Unfulfilled / intensifying signs point to rising spiritual deception, love growing cold, and lawlessness increasing sharply ahead of the climax of the age.'
+                num: 4,
+                theme: "Who Jesus Christ Is",
+                icon: "sparkles",
+                questionHtml: `4. Do you believe that ${kt('jesusChrist', 'Jesus Christ')} is God, who came to earth as a human and lived a perfect, sinless life to save us?`,
+                noMessage: "Jesus Christ is God in human flesh who lived a completely sinless life so He could be the spotless Savior able to rescue us (John 1:1, 14; 1 Peter 2:22). Remain here as you consider who He is."
             },
             {
-                id: 'p5',
-                status: 'unfulfilled',
-                shortLabel: 'Antichrist & Tribulation',
-                title: 'Rise of the Lawless One & Great Tribulation',
-                refs: 'Daniel 9:27; Matthew 24:21; Revelation 13',
-                desc: 'Remaining unfulfilled events describe a period of unprecedented global distress, coercive allegiance/economic control, and intense opposition to true faith.'
+                num: 5,
+                theme: "His Death & Resurrection",
+                icon: "cross",
+                questionHtml: `5. Do you believe that ${kt('jesusChrist', 'Jesus Christ')} suffered ${kt('crossAndResurrection', 'dying on the cross and rose again, paying the price of your sins in full')}?`,
+                noMessage: "The heart of the Gospel is that Jesus Christ suffered, died on the cross, and rose again to pay the price of your sins in full (1 Corinthians 15:3–4; Romans 5:8). Take a moment to reflect on this truth."
             },
             {
-                id: 'p6',
-                status: 'unfulfilled',
-                shortLabel: 'Cosmic Signs',
-                title: 'Celestial & Cosmic Disturbances',
-                refs: 'Joel 2:30–31; Matthew 24:29; Revelation 6:12–13',
-                desc: 'Unfulfilled prophetic passages foretell dramatic signs in the sun, moon, and sky immediately preceding the visible return of Christ.'
+                num: 6,
+                theme: "Receiving the Free Gift",
+                icon: "gift",
+                questionHtml: `6. Do you accept the ${kt('freeGiftEternalLife', 'free gift of eternal life')} by ${kt('trustingWholly', 'trusting wholly')} in the payment ${kt('jesusChrist', 'Jesus Christ')} made for your sins to save you?`,
+                noMessage: "Eternal life is offered as a free gift received by wholehearted trust in Christ's finished payment alone (John 3:16; Ephesians 2:8–9). Take your time before selecting Yes."
             },
             {
-                id: 'p7',
-                status: 'unfulfilled',
-                shortLabel: 'Second Coming',
-                title: 'Visible Second Coming of Jesus Christ',
-                refs: 'Matthew 24:30; Acts 1:11; Revelation 19:11–16',
-                desc: 'Jesus returns in power and glory to vindicate His people, judge evil, and establish His reign—the central unfulfilled hope of Christian prophecy.'
-            },
-            {
-                id: 'p8',
-                status: 'unfulfilled',
-                shortLabel: 'Judgment & Renewal',
-                title: 'Final Judgment, New Heaven & New Earth',
-                refs: 'Revelation 20:11–15; Revelation 21:1–4',
-                desc: 'The final unfulfilled horizon brings resurrection and judgment before God, followed by a renewed creation with no more death, sorrow, or pain for those in Christ.'
+                num: 7,
+                theme: "Surrender & Lordship",
+                icon: "crown",
+                questionHtml: `7. Do you commit to following ${kt('jesusChrist', 'Jesus Christ')} and making Him the ${kt('lord', 'Lord')} over your life?`,
+                noMessage: "Following Jesus as Lord means surrendering your life to walk in His ways and truth (Romans 10:9; Luke 9:23). Stay on this question until you are ready to commit."
             }
         ];
 
-        let activeProphecyFilter = 'all';
-        let activeProphecyId = 'p1';
+        let currentGospelIndex = 0;
+        let gospelCompleted = false;
+        let celebrationCtx = null;
 
-        function setProphecyFilter(filter) {
-            activeProphecyFilter = filter;
-            ['all', 'fulfilled', 'unfulfilled'].forEach(key => {
-                const btn = document.getElementById(`propFilter-${key}`);
-                if (!btn) return;
-                if (key === filter) {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition";
-                } else if (key === 'fulfilled') {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-emerald-300 hover:bg-slate-800 transition";
-                } else if (key === 'unfulfilled') {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-amber-300 hover:bg-slate-800 transition";
-                } else {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:bg-slate-800 transition";
-                }
+        function getCelebrationAudioContext() {
+            if (!celebrationCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                celebrationCtx = new AudioCtx();
+            }
+            if (celebrationCtx.state === 'suspended') {
+                celebrationCtx.resume().catch(() => {});
+            }
+            return celebrationCtx;
+        }
+
+        function playCelebrationFanfare(isReplay = false) {
+            const ctx = getCelebrationAudioContext();
+            if (!ctx) return;
+
+            const start = ctx.currentTime + 0.03;
+            const notes = [
+                { freq: 523.25, delay: 0.00, dur: 0.24, gain: 0.22 },
+                { freq: 659.25, delay: 0.11, dur: 0.24, gain: 0.22 },
+                { freq: 783.99, delay: 0.22, dur: 0.26, gain: 0.24 },
+                { freq: 1046.50, delay: 0.34, dur: 0.55, gain: 0.28 },
+                { freq: 783.99, delay: 0.58, dur: 0.18, gain: 0.18 },
+                { freq: 1046.50, delay: 0.72, dur: 0.75, gain: 0.30 }
+            ];
+
+            notes.forEach(n => {
+                const osc = ctx.createOscillator();
+                const harm = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(n.freq, start + n.delay);
+
+                harm.type = 'sine';
+                harm.frequency.setValueAtTime(n.freq * 2, start + n.delay);
+
+                const harmGain = ctx.createGain();
+                harmGain.gain.setValueAtTime(0.06, start + n.delay);
+
+                gainNode.gain.setValueAtTime(0.0001, start + n.delay);
+                gainNode.gain.linearRampToValueAtTime(n.gain, start + n.delay + 0.025);
+                gainNode.gain.exponentialRampToValueAtTime(0.0008, start + n.delay + n.dur);
+
+                osc.connect(gainNode);
+                harm.connect(harmGain);
+                harmGain.connect(gainNode);
+                gainNode.connect(ctx.destination);
+
+                osc.start(start + n.delay);
+                harm.start(start + n.delay);
+                osc.stop(start + n.delay + n.dur + 0.04);
+                harm.stop(start + n.delay + n.dur + 0.04);
             });
 
-            const visibleItems = getFilteredProphecies();
-            if (visibleItems.length > 0 && !visibleItems.some(item => item.id === activeProphecyId)) {
-                activeProphecyId = visibleItems[0].id;
+            if (isReplay) {
+                spawnCelebrationConfetti();
             }
-            renderProphecyVisual();
         }
 
-        function getFilteredProphecies() {
-            if (activeProphecyFilter === 'all') return prophecyTimeline;
-            return prophecyTimeline.filter(item => item.status === activeProphecyFilter);
+        function spawnCelebrationConfetti() {
+            const layer = document.getElementById('celebrationConfettiLayer');
+            if (!layer) return;
+            const colors = ['#22d3ee', '#c084fc', '#fbbf24', '#38bdf8', '#f472b6', '#a78bfa'];
+            let html = '';
+            for (let i = 0; i < 42; i++) {
+                const left = Math.round(Math.random() * 96) + 2;
+                const sizeW = Math.round(Math.random() * 6) + 6;
+                const sizeH = Math.round(Math.random() * 8) + 8;
+                const dur = (Math.random() * 1.4 + 1.8).toFixed(2);
+                const delay = (Math.random() * 0.65).toFixed(2);
+                const color = colors[i % colors.length];
+                html += `<span class="confetti-piece" style="left:${left}%;width:${sizeW}px;height:${sizeH}px;background:${color};--fall-dur:${dur}s;--fall-delay:${delay}s;"></span>`;
+            }
+            layer.innerHTML = html;
         }
 
-        function selectProphecyItem(id) {
-            activeProphecyId = id;
-            renderProphecyVisual();
-        }
+        function renderGospelDeck(animateCard = true) {
+            const total = gospelQuestions.length;
+            const stepLabel = document.getElementById('gospelStepLabel');
+            const pctLabel = document.getElementById('gospelProgressPct');
+            const progressBar = document.getElementById('gospelProgressBar');
+            const pipsEl = document.getElementById('gospelStepPips');
+            const questionStage = document.getElementById('gospelQuestionStage');
+            const celebrationStage = document.getElementById('gospelCelebrationStage');
 
-        function renderProphecyVisual() {
-            const visibleItems = getFilteredProphecies();
-            const trackEl = document.getElementById('prophecyMilestoneTrack');
-            const listEl = document.getElementById('prophecyItemsList');
+            const completedCount = gospelCompleted ? total : currentGospelIndex;
+            const pct = Math.round((completedCount / total) * 100);
+            progressBar.style.width = `${pct}%`;
+            pctLabel.innerText = `${pct}% Completed`;
 
-            trackEl.innerHTML = visibleItems.map((item, idx) => {
-                const isSelected = item.id === activeProphecyId;
-                const dotColor = item.status === 'fulfilled' ? 'bg-emerald-400' : 'bg-amber-400';
-                return `
-                    <button type="button" onclick="selectProphecyItem('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-2 transition ${isSelected ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold' : 'bg-slate-900 text-slate-200 border-slate-800 hover:border-amber-400/50'}">
-                        <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-slate-950' : dotColor}"></span>
-                        <span>${idx + 1}. ${item.shortLabel}</span>
-                    </button>
-                `;
+            pipsEl.innerHTML = gospelQuestions.map((q, idx) => {
+                let cls = 'bg-indigo-950/80 text-violet-300/70 border-violet-400/25';
+                if (gospelCompleted || idx < currentGospelIndex) {
+                    cls = 'bg-cyan-400/20 text-cyan-200 border-cyan-300/50';
+                } else if (idx === currentGospelIndex) {
+                    cls = 'bg-gradient-to-r from-cyan-400 to-teal-300 text-indigo-950 border-cyan-200 font-extrabold';
+                }
+                return `<div class="h-7 rounded-lg border text-[11px] font-bold flex items-center justify-center transition ${cls}">${idx + 1}</div>`;
             }).join('');
 
-            listEl.innerHTML = visibleItems.map(item => {
-                const isSelected = item.id === activeProphecyId;
-                const badgeClass = item.status === 'fulfilled'
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-                const badgeText = item.status === 'fulfilled' ? 'Fulfilled' : 'Unfulfilled';
+            if (gospelCompleted) {
+                stepLabel.innerText = `Completed 7 of 7`;
+                questionStage.classList.add('hidden');
+                celebrationStage.classList.remove('hidden');
+                spawnCelebrationConfetti();
+                lucide.createIcons();
+                return;
+            }
 
-                return `
-                    <button type="button" onclick="selectProphecyItem('${item.id}')" class="w-full text-left p-3.5 rounded-2xl border transition ${isSelected ? 'bg-slate-900 border-amber-500' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'}">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                            <span class="text-xs sm:text-sm font-extrabold text-white break-words">${item.title}</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase border shrink-0 ${badgeClass}">${badgeText}</span>
-                        </div>
-                        <div class="text-[11px] text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                            <span class="line-clamp-2">${item.desc}</span>
-                            <span class="text-amber-400/90 font-semibold shrink-0">${item.refs}</span>
-                        </div>
-                    </button>
-                `;
-            }).join('');
+            celebrationStage.classList.add('hidden');
+            questionStage.classList.remove('hidden');
 
-            const current = prophecyTimeline.find(p => p.id === activeProphecyId) || visibleItems[0] || prophecyTimeline[0];
-            const statusBadge = document.getElementById('propDetailStatus');
-            if (current.status === 'fulfilled') {
-                statusBadge.innerText = 'Fulfilled Sign';
-                statusBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+            const q = gospelQuestions[currentGospelIndex];
+            stepLabel.innerText = `Question ${q.num} of ${total}`;
+            document.getElementById('gospelCardTag').innerText = `Question ${String(q.num).padStart(2, '0')}`;
+            document.getElementById('gospelCardTheme').innerText = q.theme;
+            document.getElementById('gospelQuestionText').innerHTML = q.questionHtml;
+            document.getElementById('gospelNoFeedback').classList.add('hidden');
+
+            const iconWrap = document.getElementById('gospelCardIconWrap');
+            iconWrap.innerHTML = `<i data-lucide="${q.icon}" class="w-6 h-6"></i>`;
+
+            const card = document.getElementById('gospelActiveCard');
+            if (animateCard) {
+                card.classList.remove('decision-enter');
+                void card.offsetWidth;
+                card.classList.add('decision-enter');
+            }
+            lucide.createIcons();
+        }
+
+        function answerGospelQuestion(choice) {
+            if (gospelCompleted) return;
+
+            if (choice === 'yes') {
+                hideGospelTermToast();
+                if (currentGospelIndex < gospelQuestions.length - 1) {
+                    currentGospelIndex += 1;
+                    renderGospelDeck(true);
+                } else {
+                    gospelCompleted = true;
+                    GospelSpotlight.undoAll();
+                    renderGospelDeck(true);
+                    HeartbeatAudio.triggerSalvationGoldTransition();
+                    playCelebrationFanfare(false);
+                }
             } else {
-                statusBadge.innerText = 'Remaining Unfulfilled';
-                statusBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40";
+                const q = gospelQuestions[currentGospelIndex];
+                const feedbackBox = document.getElementById('gospelNoFeedback');
+                const feedbackText = document.getElementById('gospelNoFeedbackText');
+                feedbackText.innerText = q.noMessage;
+                feedbackBox.classList.remove('hidden');
+
+                const card = document.getElementById('gospelActiveCard');
+                card.classList.remove('decision-enter', 'decision-stay-shake');
+                void card.offsetWidth;
+                card.classList.add('decision-stay-shake');
             }
-            document.getElementById('propDetailRefs').innerText = current.refs;
-            document.getElementById('propDetailTitle').innerText = current.title;
-            document.getElementById('propDetailDesc').innerText = current.desc;
         }
 
-        renderProphecyVisual();*/
+        function resetGospelDeck() {
+            currentGospelIndex = 0;
+            gospelCompleted = false;
+            HeartbeatAudio.resetSalvationGoldTransition();
+            hideGospelTermToast();
+            GospelSpotlight.undoAll();
+            const confettiLayer = document.getElementById('celebrationConfettiLayer');
+            if (confettiLayer) confettiLayer.innerHTML = '';
+            renderGospelDeck(true);
+        }
+
+        renderGospelDeck(false);
 
         // Unique Visitor Tracking Logic
         async function trackVisitor() {
