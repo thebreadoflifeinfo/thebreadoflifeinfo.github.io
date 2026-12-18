@@ -14,6 +14,32 @@
         .accordion-item.active .chevron { transform: rotate(180deg); color: #f59e0b; }
         .bg-grain { background-color: #ffffff; background-image: url("https://www.transparenttextures.com/patterns/sandpaper.png"); }
 
+        /* Dynamic Week-Matched Timeline Card Backdrop */
+        #minimalTimelineCard {
+            --scene-bg: linear-gradient(135deg, rgba(255, 251, 235, 0.96) 0%, rgba(255, 255, 255, 0.95) 52%, rgba(240, 249, 255, 0.96) 100%);
+            --scene-orb-a: rgba(245, 158, 11, 0.24);
+            --scene-orb-b: rgba(56, 189, 248, 0.20);
+            --scene-orb-c: rgba(251, 146, 60, 0.14);
+            --scene-border: rgba(217, 119, 6, 0.24);
+            background-color: #ffffff;
+            background-image: var(--scene-bg), url("https://www.transparenttextures.com/patterns/sandpaper.png");
+            background-blend-mode: normal, multiply;
+            border-color: var(--scene-border);
+            transition: background-image 0.7s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+        }
+        #minimalTimelineCard .scene-orb-a {
+            background: var(--scene-orb-a);
+            transition: background 0.8s ease, opacity 0.8s ease;
+        }
+        #minimalTimelineCard .scene-orb-b {
+            background: var(--scene-orb-b);
+            transition: background 0.8s ease, opacity 0.8s ease;
+        }
+        #minimalTimelineCard .scene-orb-c {
+            background: var(--scene-orb-c);
+            transition: background 0.8s ease, opacity 0.8s ease;
+        }
+
         /* Hide Scrollbar Utility */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -971,58 +997,97 @@
         </div>
     </section>
 	
-	<!-- Sleek Minimal 52-Week Bible Timeline (White Section BG, Grain/Amber Visual Panel) -->
-    <section id="bible-chronology-timeline" class="py-16 sm:py-20 px-4 sm:px-6 bg-white">
+	<!-- Captivating 52-Week Bible Timeline (White Section BG, Dynamic Scene-Matched Backdrop + Era Showcase & Reading Tracker) -->
+    <section id="bible-chronology-timeline" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-8">
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                    52-Week Bible Timeline</span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-amber-50 text-amber-700 border border-amber-200/80 mb-3">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-amber-600"></i>
+                    <span>Chronological Journey</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+                    52-Week Bible Timeline
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-600 mt-2">
-                    Tap an era or node along the spine to inspect each week, and click any scripture reading to open it on BibleGateway.
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 max-w-2xl mx-auto">
+                    Tap an era or node along the spine to explore each week, track completed weeks, and click any scripture reading to open it on BibleGateway (KJV).
                 </p>
             </div>
 
-            <div class="relative bg-grain text-slate-800 border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/60 overflow-hidden">
+            <div id="minimalTimelineCard" class="relative border rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/70 overflow-hidden">
                 <div class="absolute inset-0 z-0 pointer-events-none">
-                    <div class="absolute top-1/4 -left-20 w-80 h-80 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
-                    <div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+                    <div class="scene-orb-a absolute -top-20 -left-20 w-80 h-80 rounded-full filter blur-3xl opacity-80"></div>
+                    <div class="scene-orb-b absolute -bottom-24 -right-20 w-80 h-80 rounded-full filter blur-3xl opacity-80"></div>
+                    <div class="scene-orb-c absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-56 rounded-full filter blur-3xl opacity-65"></div>
                 </div>
 
                 <div class="relative z-10">
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200/80">
+                    <!-- Top Bar: Era Tabs + Week Jump + Step Controls -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-5 border-b border-slate-200/80">
                         <div id="minimalEraTabs" class="flex flex-wrap gap-1.5"></div>
-                        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-500">
-                            <button type="button" onclick="stepMinimalWeek(-1)" aria-label="Previous week" class="w-8 h-8 rounded-full bg-white/80 border border-slate-200 hover:border-amber-500 hover:text-amber-600 flex items-center justify-center transition">
-                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                            </button>
-                            <span id="minimalWeekCounter" class="px-2 text-amber-600 font-extrabold">W1 / 52</span>
-                            <button type="button" onclick="stepMinimalWeek(1)" aria-label="Next week" class="w-8 h-8 rounded-full bg-white/80 border border-slate-200 hover:border-amber-500 hover:text-amber-600 flex items-center justify-center transition">
-                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                            </button>
+
+                        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 text-xs font-bold text-slate-600">
+                            <span id="minimalCompletedBadge" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200/70 text-[11px] font-extrabold">
+                                0 / 52 Done
+                            </span>
+
+                            <label for="minimalWeekSelect" class="sr-only">Jump to week</label>
+                            <select id="minimalWeekSelect" onchange="selectMinWeek(parseInt(this.value, 10))"
+                                class="px-2.5 py-1.5 rounded-xl bg-white/90 border border-slate-200 hover:border-amber-400 text-slate-800 font-bold text-xs outline-none transition cursor-pointer">
+                            </select>
+
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="stepMinimalWeek(-1)" aria-label="Previous week" class="w-8 h-8 rounded-full bg-white/90 border border-slate-200 hover:border-amber-500 hover:text-amber-600 flex items-center justify-center transition shadow-2xs">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <span id="minimalWeekCounter" class="px-2 text-amber-600 font-extrabold">W1 / 52</span>
+                                <button type="button" onclick="stepMinimalWeek(1)" aria-label="Next week" class="w-8 h-8 rounded-full bg-white/90 border border-slate-200 hover:border-amber-500 hover:text-amber-600 flex items-center justify-center transition shadow-2xs">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="my-7 px-1">
+                    <!-- Interactive Spine Progress & Nodes -->
+                    <div class="my-6 px-1">
                         <div class="relative flex items-center justify-between">
-                            <div class="absolute left-0 right-0 h-px bg-slate-200"></div>
-                            <div id="minimalSpineProgress" class="absolute left-0 h-0.5 bg-gradient-to-r from-amber-600 to-orange-500 transition-all duration-300" style="width: 0%;"></div>
+                            <div class="absolute left-0 right-0 h-1 rounded-full bg-slate-200/90"></div>
+                            <div id="minimalSpineProgress" class="absolute left-0 h-1 rounded-full bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 transition-all duration-300" style="width: 0%;"></div>
                             <div id="minimalSpineNodes" class="relative z-10 w-full flex items-center justify-between gap-1 overflow-x-auto no-scrollbar py-2"></div>
                         </div>
                     </div>
 
-                    <div class="pt-5 border-t border-slate-200/80 flex flex-col gap-3">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2">
-                            <div class="flex items-center gap-2.5">
-                                <span id="minimalWeekBadge" class="text-[11px] font-extrabold uppercase tracking-widest text-amber-600">Week 01</span>
-                                <h3 id="minimalWeekTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">Beginnings &amp; Trials</h3>
+                    <!-- Visual Era Banner + Week Detail Card -->
+                    <div class="pt-4 border-t border-slate-200/80 space-y-5">
+                        <div id="minimalEraBanner" class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-sky-500/10 border border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300">
+                            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                                <div id="minimalEraIconBox" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-600 to-orange-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-600/20">
+                                    <i data-lucide="sun" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span id="minimalWeekBadge" class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700 bg-amber-100/90 px-2.5 py-0.5 rounded-full">Week 01</span>
+                                        <span id="minimalWeekEraTag" class="text-[11px] font-bold text-slate-600">Beginnings &amp; Law &bull; Creation to Moses</span>
+                                        <span id="minimalSceneBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-700 bg-white/80 border border-slate-200/90 px-2 py-0.5 rounded-full">Dawn &amp; Waters</span>
+                                    </div>
+                                    <h3 id="minimalWeekTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">Beginnings &amp; Trials</h3>
+                                </div>
                             </div>
-                            <span id="minimalWeekEraTag" class="text-[11px] font-semibold text-slate-500">Beginnings &amp; Law</span>
+
+                            <button type="button" id="minimalMarkDoneBtn" onclick="toggleMinWeekCompleted()" class="self-start sm:self-center px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 shrink-0 bg-white text-slate-700 border-slate-200 hover:border-amber-500 hover:text-amber-700">
+                                <i data-lucide="circle-check" class="w-4 h-4 text-amber-600"></i>
+                                <span id="minimalMarkDoneLabel">Mark Week Done</span>
+                            </button>
                         </div>
 
-                        <p id="minimalWeekSummary" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                        <p id="minimalWeekSummary" class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white/80 backdrop-blur-xs border border-slate-200/70 rounded-2xl p-4"></p>
 
-                        <div id="minimalWeekReadings" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1 text-xs text-slate-500"></div>
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Daily Reading Schedule</span>
+                                <span class="text-[11px] text-slate-400">Opens KJV on BibleGateway</span>
+                            </div>
+                            <div id="minimalWeekReadings" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2258,16 +2323,134 @@
 
         renderCauseCategories();
 		
-		// Sleek Minimal 52-Week Bible Timeline Controller (White Section BG, Grain/Amber Visual Panel + BibleGateway Links)
+		// Captivating 52-Week Bible Timeline Controller (White Section BG, Dynamic Scene-Matched Backdrop + Era Showcase & Reading Tracker)
         const bibleEras = [
-            { id: 'all', label: 'All 52 Weeks', range: [1, 52], tag: 'Full Chronological Story' },
-            { id: 'beginnings', label: 'Beginnings & Law', range: [1, 8], tag: 'Creation to Moses' },
-            { id: 'kingdom', label: 'Conquest & Kings', range: [9, 20], tag: 'Joshua to Divided Kingdom' },
-            { id: 'prophets', label: 'Prophets & Exile', range: [21, 37], tag: 'Elijah through Daniel' },
-            { id: 'return', label: 'Return & OT Close', range: [38, 41], tag: 'Ezra, Esther & Malachi' },
-            { id: 'gospels', label: 'Life of Jesus', range: [42, 48], tag: 'Incarnation to Resurrection' },
-            { id: 'church', label: 'Church & Eternity', range: [49, 52], tag: 'Acts, Epistles & Revelation' }
+            { id: 'all', label: 'All 52 Weeks', range: [1, 52], tag: 'Full Chronological Story', icon: 'book-open', bannerClass: 'from-amber-500/10 via-orange-500/10 to-sky-500/10 border-amber-500/20', sceneBg: 'linear-gradient(135deg, rgba(255, 251, 235, 0.96) 0%, rgba(255, 255, 255, 0.95) 55%, rgba(240, 249, 255, 0.96) 100%)', orbA: 'rgba(245, 158, 11, 0.24)', orbB: 'rgba(56, 189, 248, 0.20)', orbC: 'rgba(251, 146, 60, 0.14)', border: 'rgba(217, 119, 6, 0.25)', mood: 'Storybook Parchment' },
+            { id: 'beginnings', label: 'Beginnings & Law', range: [1, 8], tag: 'Creation to Moses', icon: 'sun', bannerClass: 'from-amber-500/15 via-yellow-500/10 to-orange-500/10 border-amber-500/25', sceneBg: 'linear-gradient(135deg, rgba(254, 249, 195, 0.92) 0%, rgba(255, 255, 255, 0.94) 55%, rgba(224, 242, 254, 0.92) 100%)', orbA: 'rgba(234, 179, 8, 0.26)', orbB: 'rgba(14, 165, 233, 0.18)', orbC: 'rgba(245, 158, 11, 0.18)', border: 'rgba(202, 138, 4, 0.28)', mood: 'Dawn & Covenant' },
+            { id: 'kingdom', label: 'Conquest & Kings', range: [9, 20], tag: 'Joshua to Divided Kingdom', icon: 'crown', bannerClass: 'from-orange-500/15 via-amber-500/10 to-rose-500/10 border-orange-500/25', sceneBg: 'linear-gradient(135deg, rgba(255, 237, 213, 0.94) 0%, rgba(255, 251, 235, 0.95) 55%, rgba(254, 226, 226, 0.88) 100%)', orbA: 'rgba(234, 88, 12, 0.24)', orbB: 'rgba(217, 119, 6, 0.22)', orbC: 'rgba(225, 29, 72, 0.13)', border: 'rgba(234, 88, 12, 0.28)', mood: 'Royal Gold & Stone' },
+            { id: 'prophets', label: 'Prophets & Exile', range: [21, 37], tag: 'Elijah through Daniel', icon: 'flame', bannerClass: 'from-rose-500/12 via-amber-500/10 to-orange-500/10 border-rose-500/20', sceneBg: 'linear-gradient(135deg, rgba(254, 226, 226, 0.92) 0%, rgba(248, 250, 252, 0.95) 55%, rgba(255, 237, 213, 0.90) 100%)', orbA: 'rgba(225, 29, 72, 0.22)', orbB: 'rgba(100, 116, 139, 0.22)', orbC: 'rgba(249, 115, 22, 0.18)', border: 'rgba(190, 18, 60, 0.25)', mood: 'Embers & Babylon' },
+            { id: 'return', label: 'Return & OT Close', range: [38, 41], tag: 'Ezra, Esther & Malachi', icon: 'landmark', bannerClass: 'from-amber-500/15 via-emerald-500/10 to-sky-500/10 border-amber-500/25', sceneBg: 'linear-gradient(135deg, rgba(209, 250, 229, 0.90) 0%, rgba(255, 251, 235, 0.95) 55%, rgba(254, 243, 199, 0.90) 100%)', orbA: 'rgba(16, 185, 129, 0.20)', orbB: 'rgba(245, 158, 11, 0.24)', orbC: 'rgba(217, 119, 6, 0.14)', border: 'rgba(5, 150, 105, 0.26)', mood: 'Rebuilding & Hope' },
+            { id: 'gospels', label: 'Life of Jesus', range: [42, 48], tag: 'Incarnation to Resurrection', icon: 'sparkles', bannerClass: 'from-amber-500/20 via-orange-400/15 to-yellow-400/15 border-amber-500/35', sceneBg: 'linear-gradient(135deg, rgba(254, 243, 199, 0.95) 0%, rgba(255, 255, 255, 0.95) 52%, rgba(224, 231, 255, 0.90) 100%)', orbA: 'rgba(245, 158, 11, 0.30)', orbB: 'rgba(99, 102, 241, 0.16)', orbC: 'rgba(250, 204, 21, 0.24)', border: 'rgba(217, 119, 6, 0.34)', mood: 'Radiant Light' },
+            { id: 'church', label: 'Church & Eternity', range: [49, 52], tag: 'Acts, Epistles & Revelation', icon: 'compass', bannerClass: 'from-sky-500/15 via-indigo-500/10 to-amber-500/10 border-sky-500/25', sceneBg: 'linear-gradient(135deg, rgba(224, 242, 254, 0.93) 0%, rgba(238, 242, 255, 0.94) 55%, rgba(254, 243, 199, 0.88) 100%)', orbA: 'rgba(14, 165, 233, 0.24)', orbB: 'rgba(129, 140, 248, 0.20)', orbC: 'rgba(245, 158, 11, 0.16)', border: 'rgba(2, 132, 199, 0.28)', mood: 'Pentecost & Glory' }
         ];
+
+        const weekMotifMatchers = [
+            {
+                keywords: ['creation', 'fall', 'flood'],
+                mood: 'Floodwaters & Rainbow',
+                sceneBg: 'linear-gradient(135deg, rgba(186, 230, 253, 0.92) 0%, rgba(240, 253, 250, 0.94) 52%, rgba(254, 249, 195, 0.90) 100%)',
+                orbA: 'rgba(2, 132, 199, 0.25)',
+                orbB: 'rgba(16, 185, 129, 0.20)',
+                orbC: 'rgba(245, 158, 11, 0.22)',
+                border: 'rgba(2, 132, 199, 0.30)'
+            },
+            {
+                keywords: ['red sea', 'plagues', 'deliverance'],
+                mood: 'Parted Sea & Pillar of Fire',
+                sceneBg: 'linear-gradient(135deg, rgba(207, 250, 254, 0.94) 0%, rgba(224, 242, 254, 0.92) 55%, rgba(255, 237, 213, 0.90) 100%)',
+                orbA: 'rgba(6, 182, 212, 0.26)',
+                orbB: 'rgba(234, 88, 12, 0.20)',
+                orbC: 'rgba(56, 189, 248, 0.22)',
+                border: 'rgba(8, 145, 178, 0.30)'
+            },
+            {
+                keywords: ['tabernacle', 'priesthood', 'temple', 'dwelling'],
+                mood: 'Sanctuary Gold & Incense',
+                sceneBg: 'linear-gradient(135deg, rgba(254, 243, 199, 0.96) 0%, rgba(255, 251, 235, 0.95) 55%, rgba(253, 230, 138, 0.72) 100%)',
+                orbA: 'rgba(217, 119, 6, 0.28)',
+                orbB: 'rgba(180, 83, 9, 0.16)',
+                orbC: 'rgba(251, 191, 36, 0.26)',
+                border: 'rgba(180, 83, 9, 0.32)'
+            },
+            {
+                keywords: ['wilderness', 'wanderings', 'spies'],
+                mood: 'Sun-Baked Dunes',
+                sceneBg: 'linear-gradient(135deg, rgba(254, 240, 199, 0.95) 0%, rgba(255, 237, 213, 0.93) 58%, rgba(231, 229, 228, 0.85) 100%)',
+                orbA: 'rgba(217, 119, 6, 0.25)',
+                orbB: 'rgba(120, 113, 108, 0.20)',
+                orbC: 'rgba(251, 146, 60, 0.20)',
+                border: 'rgba(180, 83, 9, 0.28)'
+            },
+            {
+                keywords: ['wisdom', 'proverbs', 'ecclesiastes', 'song of solomon'],
+                mood: 'Amber Lantern & Olive',
+                sceneBg: 'linear-gradient(135deg, rgba(254, 249, 195, 0.92) 0%, rgba(236, 253, 245, 0.92) 55%, rgba(255, 237, 213, 0.90) 100%)',
+                orbA: 'rgba(202, 138, 4, 0.24)',
+                orbB: 'rgba(21, 128, 61, 0.16)',
+                orbC: 'rgba(245, 158, 11, 0.20)',
+                border: 'rgba(161, 98, 7, 0.28)'
+            },
+            {
+                keywords: ['elijah', 'fire', 'wrath', 'judgment', 'besieged', 'destroyed'],
+                mood: 'Crimson Watchtower',
+                sceneBg: 'linear-gradient(135deg, rgba(254, 202, 202, 0.92) 0%, rgba(255, 237, 213, 0.92) 52%, rgba(226, 232, 240, 0.90) 100%)',
+                orbA: 'rgba(220, 38, 38, 0.26)',
+                orbB: 'rgba(234, 88, 12, 0.24)',
+                orbC: 'rgba(71, 85, 105, 0.22)',
+                border: 'rgba(185, 28, 28, 0.30)'
+            },
+            {
+                keywords: ['exile', 'babylon', 'lions', 'dry bones', 'lament'],
+                mood: 'Moonlit Exile & Ash',
+                sceneBg: 'linear-gradient(135deg, rgba(226, 232, 240, 0.94) 0%, rgba(237, 233, 254, 0.90) 56%, rgba(254, 243, 199, 0.84) 100%)',
+                orbA: 'rgba(71, 85, 105, 0.28)',
+                orbB: 'rgba(109, 40, 217, 0.16)',
+                orbC: 'rgba(217, 119, 6, 0.16)',
+                border: 'rgba(71, 85, 105, 0.30)'
+            },
+            {
+                keywords: ['births', 'wise men', 'incarnation'],
+                mood: 'Starlight Over Bethlehem',
+                sceneBg: 'linear-gradient(135deg, rgba(224, 231, 255, 0.94) 0%, rgba(255, 251, 235, 0.94) 55%, rgba(254, 243, 199, 0.92) 100%)',
+                orbA: 'rgba(79, 70, 229, 0.22)',
+                orbB: 'rgba(245, 158, 11, 0.28)',
+                orbC: 'rgba(253, 224, 71, 0.22)',
+                border: 'rgba(79, 70, 229, 0.26)'
+            },
+            {
+                keywords: ['crucifixion', 'resurrection', 'agony', 'victory'],
+                mood: 'Dawn of Resurrection',
+                sceneBg: 'linear-gradient(135deg, rgba(254, 226, 226, 0.88) 0%, rgba(255, 255, 255, 0.95) 48%, rgba(254, 243, 199, 0.96) 100%)',
+                orbA: 'rgba(190, 18, 60, 0.22)',
+                orbB: 'rgba(245, 158, 11, 0.34)',
+                orbC: 'rgba(253, 224, 71, 0.26)',
+                border: 'rgba(217, 119, 6, 0.36)'
+            },
+            {
+                keywords: ['pentecost', 'spirit', 'missions', 'churches'],
+                mood: 'Wind & Tongues of Flame',
+                sceneBg: 'linear-gradient(135deg, rgba(255, 237, 213, 0.92) 0%, rgba(224, 242, 254, 0.92) 55%, rgba(254, 226, 226, 0.88) 100%)',
+                orbA: 'rgba(234, 88, 12, 0.25)',
+                orbB: 'rgba(14, 165, 233, 0.22)',
+                orbC: 'rgba(245, 158, 11, 0.20)',
+                border: 'rgba(217, 119, 6, 0.30)'
+            },
+            {
+                keywords: ['new jerusalem', 'eternity', 'return', 'revelation'],
+                mood: 'Crystal & Golden City',
+                sceneBg: 'linear-gradient(135deg, rgba(224, 242, 254, 0.94) 0%, rgba(254, 249, 195, 0.92) 54%, rgba(243, 232, 255, 0.90) 100%)',
+                orbA: 'rgba(56, 189, 248, 0.28)',
+                orbB: 'rgba(234, 179, 8, 0.26)',
+                orbC: 'rgba(168, 85, 247, 0.16)',
+                border: 'rgba(2, 132, 199, 0.32)'
+            }
+        ];
+
+        function getWeekSceneTheme(week, era) {
+            const haystack = `${week.title} ${week.summary}`.toLowerCase();
+            const matched = weekMotifMatchers.find(m => m.keywords.some(kw => haystack.includes(kw)));
+            if (matched) {
+                return matched;
+            }
+            return {
+                mood: era.mood || 'Storybook Parchment',
+                sceneBg: era.sceneBg,
+                orbA: era.orbA,
+                orbB: era.orbB,
+                orbC: era.orbC,
+                border: era.border
+            };
+        }
 
         const bibleBookAbbreviations = {
             "Gen": "Genesis",
@@ -2345,13 +2528,29 @@
             return expanded.replace(/[–—]/g, '-');
         }
 
-        function formatReadingLink(dayLabel) {
+        function formatReadingCard(dayLabel, dayIndex) {
             if (dayLabel === 'Reflection') {
-                return `<span class="text-amber-600 font-bold">${dayLabel}</span>`;
+                return `
+                    <div class="rounded-xl p-2.5 bg-amber-50/90 border border-amber-200/80 flex flex-col justify-between min-h-[66px]">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600/80">Day ${dayIndex + 1}</span>
+                        <span class="text-xs font-extrabold text-amber-700 mt-1 flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>Reflection</span>
+                        </span>
+                    </div>
+                `;
             }
             const query = buildBibleGatewaySearchQuery(dayLabel);
             const url = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=KJV`;
-            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-amber-600 underline decoration-amber-500/70 hover:decoration-amber-600 underline-offset-4 font-semibold transition">${dayLabel}</a>`;
+            return `
+                <a href="${url}" target="_blank" rel="noopener noreferrer" class="group rounded-xl p-2.5 bg-white/95 hover:bg-amber-50/90 border border-slate-200/90 hover:border-amber-400 transition flex flex-col justify-between min-h-[66px] shadow-2xs">
+                    <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 group-hover:text-amber-600">
+                        <span>Day ${dayIndex + 1}</span>
+                        <i data-lucide="external-link" class="w-3 h-3 opacity-60 group-hover:opacity-100"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-slate-900 group-hover:text-amber-700 mt-1 truncate" title="${dayLabel}">${dayLabel}</span>
+                </a>
+            `;
         }
 
         const bibleWeeksData = [
@@ -2411,6 +2610,43 @@
 
         let minActiveEra = 'all';
         let minActiveWeek = 1;
+        let completedWeeksSet = new Set();
+
+        function loadCompletedWeeks() {
+            try {
+                const raw = localStorage.getItem('tbol_52w_completed');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        completedWeeksSet = new Set(parsed.map(n => parseInt(n, 10)).filter(n => n >= 1 && n <= 52));
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function saveCompletedWeeks() {
+            try {
+                localStorage.setItem('tbol_52w_completed', JSON.stringify(Array.from(completedWeeksSet)));
+            } catch (_) {}
+        }
+
+        function toggleMinWeekCompleted() {
+            if (completedWeeksSet.has(minActiveWeek)) {
+                completedWeeksSet.delete(minActiveWeek);
+            } else {
+                completedWeeksSet.add(minActiveWeek);
+            }
+            saveCompletedWeeks();
+            renderMinimalTimeline();
+        }
+
+        function populateWeekSelect() {
+            const select = document.getElementById('minimalWeekSelect');
+            if (!select) return;
+            select.innerHTML = bibleWeeksData.map(w =>
+                `<option value="${w.week}">Week ${String(w.week).padStart(2, '0')} — ${w.title}</option>`
+            ).join('');
+        }
 
         function getEraForWeek(weekNum) {
             return bibleEras.find(e => e.id !== 'all' && weekNum >= e.range[0] && weekNum <= e.range[1]) || bibleEras[1];
@@ -2427,10 +2663,10 @@
             wrap.innerHTML = bibleEras.map(era => {
                 const active = era.id === minActiveEra;
                 return `
-                    <button type="button" onclick="selectMinEra('${era.id}')" class="px-3 py-1 rounded-full text-[11px] font-bold transition ${
+                    <button type="button" onclick="selectMinEra('${era.id}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold transition ${
                         active
                             ? 'bg-amber-600 text-white shadow-sm shadow-amber-600/25'
-                            : 'text-slate-600 hover:text-amber-700 hover:bg-amber-50'
+                            : 'bg-white/70 text-slate-600 border border-slate-200/80 hover:text-amber-700 hover:border-amber-300 hover:bg-amber-50'
                     }">${era.label}</button>
                 `;
             }).join('');
@@ -2447,12 +2683,13 @@
         }
 
         function selectMinWeek(weekNum) {
+            const clamped = Math.min(52, Math.max(1, weekNum));
             const list = getMinFilteredWeeks();
-            if (!list.some(w => w.week === weekNum)) {
+            if (!list.some(w => w.week === clamped)) {
                 minActiveEra = 'all';
                 renderMinimalEraTabs();
             }
-            minActiveWeek = Math.min(52, Math.max(1, weekNum));
+            minActiveWeek = clamped;
             renderMinimalTimeline();
         }
 
@@ -2465,21 +2702,63 @@
             renderMinimalTimeline();
         }
 
+        function applyWeekCardBackdrop(scene) {
+            const card = document.getElementById('minimalTimelineCard');
+            if (!card || !scene) return;
+            card.style.setProperty('--scene-bg', scene.sceneBg);
+            card.style.setProperty('--scene-orb-a', scene.orbA);
+            card.style.setProperty('--scene-orb-b', scene.orbB);
+            card.style.setProperty('--scene-orb-c', scene.orbC);
+            card.style.setProperty('--scene-border', scene.border);
+        }
+
         function renderMinimalTimeline() {
             const list = getMinFilteredWeeks();
             const current = bibleWeeksData.find(w => w.week === minActiveWeek) || bibleWeeksData[0];
             const era = getEraForWeek(current.week);
+            const scene = getWeekSceneTheme(current, era);
+            const isDone = completedWeeksSet.has(current.week);
+
+            applyWeekCardBackdrop(scene);
+
+            document.getElementById('minimalCompletedBadge').innerText = `${completedWeeksSet.size} / 52 Done`;
+            const selectEl = document.getElementById('minimalWeekSelect');
+            if (selectEl) selectEl.value = String(current.week);
 
             document.getElementById('minimalWeekCounter').innerText = `W${current.week} / 52`;
             document.getElementById('minimalWeekBadge').innerText = `Week ${String(current.week).padStart(2, '0')}`;
             document.getElementById('minimalWeekTitle').innerText = current.title;
-            document.getElementById('minimalWeekEraTag').innerText = era.label;
+            document.getElementById('minimalWeekEraTag').innerText = `${era.label} • ${era.tag}`;
+            const sceneBadge = document.getElementById('minimalSceneBadge');
+            if (sceneBadge) sceneBadge.innerText = scene.mood;
             document.getElementById('minimalWeekSummary').innerText = current.summary;
+
+            const bannerEl = document.getElementById('minimalEraBanner');
+            if (bannerEl) {
+                bannerEl.className = `rounded-2xl p-4 sm:p-5 bg-gradient-to-r ${era.bannerClass} border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300`;
+            }
+
+            const iconBox = document.getElementById('minimalEraIconBox');
+            if (iconBox) {
+                iconBox.innerHTML = `<i data-lucide="${era.icon}" class="w-5 h-5"></i>`;
+            }
+
+            const doneBtn = document.getElementById('minimalMarkDoneBtn');
+            const doneLabel = document.getElementById('minimalMarkDoneLabel');
+            if (doneBtn && doneLabel) {
+                if (isDone) {
+                    doneBtn.className = 'self-start sm:self-center px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 shrink-0 bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/20';
+                    doneLabel.innerText = 'Completed';
+                } else {
+                    doneBtn.className = 'self-start sm:self-center px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 shrink-0 bg-white text-slate-700 border-slate-200 hover:border-amber-500 hover:text-amber-700';
+                    doneLabel.innerText = 'Mark Week Done';
+                }
+            }
 
             const readingsEl = document.getElementById('minimalWeekReadings');
             readingsEl.innerHTML = current.days
-                .map((d, i) => `<span><span class="text-slate-400 font-normal">D${i + 1}</span> ${formatReadingLink(d)}</span>`)
-                .join('<span class="text-slate-300">&middot;</span>');
+                .map((d, i) => formatReadingCard(d, i))
+                .join('');
 
             const nodesEl = document.getElementById('minimalSpineNodes');
             const activeIdx = Math.max(0, list.findIndex(w => w.week === current.week));
@@ -2488,23 +2767,31 @@
 
             nodesEl.innerHTML = list.map((w, idx) => {
                 const isCurrent = w.week === current.week;
+                const weekDone = completedWeeksSet.has(w.week);
                 const isPassed = idx < activeIdx;
+                let dotClass = 'bg-white border border-slate-300 group-hover:border-amber-500';
+                if (isCurrent) {
+                    dotClass = 'bg-amber-600 ring-4 ring-amber-500/25 scale-115';
+                } else if (weekDone) {
+                    dotClass = 'bg-emerald-500 border border-emerald-600';
+                } else if (isPassed) {
+                    dotClass = 'bg-amber-500/80';
+                }
+
                 return `
-                    <button type="button" onclick="selectMinWeek(${w.week})" title="Week ${w.week}: ${w.title}" class="group flex flex-col items-center gap-1.5 shrink-0 px-1">
-                        <span class="w-3.5 h-3.5 rounded-full transition-all flex items-center justify-center ${
-                            isCurrent
-                                ? 'bg-amber-600 ring-4 ring-amber-500/25 scale-110'
-                                : isPassed
-                                    ? 'bg-amber-500/80'
-                                    : 'bg-white border border-slate-300 group-hover:border-amber-500'
-                        }"></span>
-                        <span class="text-[10px] font-bold ${isCurrent ? 'text-amber-600' : 'text-slate-400 group-hover:text-slate-700'}">${w.week}</span>
+                    <button type="button" onclick="selectMinWeek(${w.week})" title="Week ${w.week}: ${w.title}${weekDone ? ' (Completed)' : ''}" class="group flex flex-col items-center gap-1.5 shrink-0 px-1">
+                        <span class="w-3.5 h-3.5 rounded-full transition-all flex items-center justify-center ${dotClass}"></span>
+                        <span class="text-[10px] font-bold ${isCurrent ? 'text-amber-600 font-extrabold' : weekDone ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-700'}">${w.week}</span>
                     </button>
                 `;
             }).join('');
+
+            lucide.createIcons();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            loadCompletedWeeks();
+            populateWeekSelect();
             renderMinimalEraTabs();
             renderMinimalTimeline();
         });
